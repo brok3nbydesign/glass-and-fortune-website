@@ -1,0 +1,42 @@
+# Glass & Fortune website — Brok3n by Design
+Style: Victorian parlour, stained glass, aged brass — the game's look, on one page. No DESIGN.md or STORY.md; the look lives in `src/styles/global.css` and the brain card below.
+Brain card: plugins/brok3n-projects/skills/brok3n-projects/references/glass-and-fortune-website.md in brok3nbydesign/Claude-Brain. Read it before a real task.
+
+**This is the website, not the game.** The game is a separate project in `C:\lumina_dice` with its own local-only repo and its own card (`glass-and-fortune.md`). Never change anything in the game folder from here, and never add it to this repo. Two scripts read from it; that is all.
+
+## Working with me
+- I'm a solo creator, not a coder. Plain words, exact clicks/commands, key point first.
+- Before a real task: say if there's a simpler/cheaper/better way (2–3 options + your pick).
+- Ask before changing anything; always before deleting, publishing, or pushing live.
+- Before a big change, say what it touches and what might break.
+- Don't say "done" until you've looked at the real result (screenshots at desktop and phone widths, play with the die, run `npm test`) — say what you checked.
+- Report: what changed, why, how I test it. Complex things as a visual page, not a wall of text.
+- After a real task, propose 1–2 lessons for this file; add only after my yes.
+- Plan on Fable; build on Opus (medium) or Codex.
+
+## This project
+- A public GitHub repo on purpose: GitHub Pages only publishes public repositories on a free account. Everything in it is already on the public site. The game's repo is private and local-only for exactly the opposite reason — keep them apart.
+- **Pushing to `main` publishes the live site** at https://glassandfortune.com within a few minutes (GitHub Actions → Pages). Always ask me first.
+- Unlike the game, phone layouts matter here: visitors arrive on phones.
+- Everything I'm likely to change is in `src/config.js` (Steam URL, trailer ID, domain, release label, socials). The words are in `src/data/content.js`.
+- Run it: `npm run dev` → http://localhost:5173. Build and look at the real thing: `npm run build` then `npm run preview` → http://localhost:4173.
+- Checks: `npm test` (21 Playwright checks; build first) and `npm run test:physics`. `TEST_GPU=1 npm test` if Chrome's software graphics break.
+- New screenshots: `node scripts/capture-game-screenshots.mjs`, then `npm run images`. Re-run both when the dice look changes in the game.
+- The full guide to running, publishing and the domain is `WEBSITE_README.md`.
+
+## Tools & assets
+- Free first; paid only as a labeled PAID FALLBACK with the reason. Already paid: PowerDirector, ChatGPT, Grok/Grok Imagine, ElevenLabs (voice, SFX, music — preferred; connected to Claude by API, so generate audio directly), Claude.
+- Free must mean free to sell (CC0/MIT/Apache/BSD/ISC; CC BY with credit). No non-commercial or unclear licenses.
+- Art, voice and sound all come from the game. Log anything from outside in the game's CREDITS.md (name, link, license, credit line).
+- My images are PNG (ChatGPT); the site stores web-sized copies. Don't reject options for their style; label it.
+
+## Progress
+- Start of a session: read the top 3 entries of PROGRESS.md.
+- End of every work session: add a dated entry at the top of PROGRESS.md (Done / Next / Decisions / Problems) and commit it with the work.
+- "sync to brain": update this project's card in brok3nbydesign/Claude-Brain (steps in the brok3n-projects skill).
+
+## Rules files
+Engine-specific rules go in `.claude/rules/` with `paths:` frontmatter, so they load only when Claude touches those files.
+
+## More
+Full tool catalog and checklists: attach brok3nbydesign/Claude-Brain (skills: brok3n-projects, brok3n-workflow, art-and-motion, ui-design, story-and-narrative).
