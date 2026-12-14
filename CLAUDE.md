@@ -40,3 +40,15 @@ Engine-specific rules go in `.claude/rules/` with `paths:` frontmatter, so they 
 
 ## More
 Full tool catalog and checklists: attach brok3nbydesign/Claude-Brain (skills: brok3n-projects, brok3n-workflow, art-and-motion, ui-design, story-and-narrative).
+
+<!-- BRAIN-SYNC-START -->
+## Keep the brain up to date (every chat, every session — not optional)
+The owner's to-do list and Studio Dashboard are built from the brain (brok3nbydesign/Claude-Brain), not from this repo. Work that only lands here is invisible to the owner.
+- **Before each new task:** pull the brain and read the top of its `WHATS-NEW.md`; use any change made since this chat started.
+- **After each task that's finished or added, and at the end of every session:**
+  1. Add the dated entry at the top of this repo's `PROGRESS.md` (Done / Next / Decisions / Problems) and commit it with the work.
+  2. Update this game's brain card `plugins/brok3n-projects/skills/brok3n-projects/references/glass-and-fortune-website.md`: **Status:**, `## Progress` (Done / Next, including anything new that needs making), `## Latest progress`, **Last synced:** today.
+  3. Add 2–4 plain lines to the brain's `studio-log/<today>.md` under `## Glass & Fortune website — <HH:MM ET>` (Done / Next).
+  4. In the brain, run `python3 tools/build_dashboard.py`, publish `dashboard/index.html` to the dashboard link (brok3n-projects → Studio Dashboard), then commit and push the brain to main.
+- **No brain in this chat?** Attach it (add_repo brok3nbydesign/Claude-Brain, push access) or, on the laptop, use `%USERPROFILE%\Claude-Brain` (`git pull` first). If you truly can't, say "Brain not updated" in one line in your report; the morning job catches up from `PROGRESS.md`, so keep that file current and pushed.
+<!-- BRAIN-SYNC-END -->
