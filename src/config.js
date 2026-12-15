@@ -24,6 +24,8 @@ export const RELEASE_LABEL = 'Coming Soon';
 export const STUDIO = {
   name: 'Brok3n by Design',
   url: 'https://brok3nbydesign.com',
+  /* The studio's contact address, shown in the footer. Empty hides the line. */
+  email: 'info.brok3n@gmail.com',
 };
 
 /* Verified official social links only. Each entry: { label: 'Bluesky', url: 'https://…' }.

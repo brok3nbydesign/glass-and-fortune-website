@@ -12,6 +12,11 @@ export default function Footer() {
         <p className="footer-studio">
           Developed by <a href={STUDIO.url} target="_blank" rel="noopener">{STUDIO.name}</a>
         </p>
+        {STUDIO.email && (
+          <p className="footer-contact">
+            Contact: <a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>
+          </p>
+        )}
         <ul className="footer-links">
           {STEAM_URL && <li><a href={STEAM_URL} target="_blank" rel="noopener">Steam</a></li>}
           {SOCIAL_LINKS.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener me">{s.label}</a></li>)}

@@ -2,6 +2,21 @@
 
 Newest first. One entry per work session: Done / Next / Decisions / Problems.
 
+## 15 Dec 2026
+
+**Done**
+- Footer now shows "Contact: info.brok3n@gmail.com" (a mailto link) under "Developed by". The address lives in `src/config.js` (`STUDIO.email`); empty hides the line. The owner's new studio email, the same one now on brok3nbydesign.com.
+- Checked: build; served locally at desktop and 375 px phone width: the line shows, links to the address, no sideways scroll, no page errors. Then checked on the live site.
+
+**Next**
+- Same as before: the Steam URL, trailer, `site_morrow_dropped.mp3`, social links.
+
+**Decisions**
+- Contact line in the footer only (owner's yes, 15 Dec).
+
+**Problems**
+- `npm test` stops at "the die stays under the pointer" (8 px off, with and without `TEST_GPU=1`). It fails the same way without this change, so it is older; later checks in the list did not run. Worth a look on the next die session.
+
 ## 29 Nov 2026
 
 **Done**
