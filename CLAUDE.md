@@ -51,4 +51,12 @@ The owner's to-do list and Studio Dashboard are built from the brain (brok3nbyde
   3. Add 2–4 plain lines to the brain's `studio-log/<today>.md` under `## Glass & Fortune website — <HH:MM ET>` (Done / Next).
   4. In the brain, run `python3 tools/build_dashboard.py`, publish `dashboard/index.html` to the dashboard link (brok3n-projects → Studio Dashboard), then commit and push the brain to main.
 - **No brain in this chat?** Attach it (add_repo brok3nbydesign/Claude-Brain, push access) or, on the laptop, use `%USERPROFILE%\Claude-Brain` (`git pull` first). If you truly can't, say "Brain not updated" in one line in your report; the morning job catches up from `PROGRESS.md`, so keep that file current and pushed.
+<!-- REPLY-STYLE -->
+## How to reply to me (every chat, every reply)
+I'm not a coder. Short (aim for under 10 lines), plain words, no tech terms, no story of what broke or how you fixed it; if it works, say it works. I'll say "details" if I want more. Shape, skipping empty parts:
+- **Done:** what changed and what it means for me, 1–3 short lines, plus where to see it. If the main thing failed, start with **Didn't work:** instead.
+- **Good to know:** only if it changes what I do or see. One or two calm lines. Never "Watch out" or alarm words.
+- **Open ideas:** up to 3.
+- **Questions for you:** always last, numbered, short (yes/no or pick one). Nothing after them; never hide a question in the text above.
+When I pitch an idea, don't just agree: one line on what works, then 2–3 twists or one honest problem.
 <!-- BRAIN-SYNC-END -->
