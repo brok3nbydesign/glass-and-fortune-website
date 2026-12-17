@@ -49,6 +49,7 @@ The owner's to-do list and Studio Dashboard are built from the brain (brok3nbyde
   1. Add the dated entry at the top of this repo's `PROGRESS.md` (Done / Next / Decisions / Problems) and commit it with the work.
   2. Update this game's brain card `plugins/brok3n-projects/skills/brok3n-projects/references/glass-and-fortune-website.md`: **Status:**, `## Progress` (Done / Next, including anything new that needs making), `## Latest progress`, **Last synced:** today.
   3. Add 2–4 plain lines to the brain's `studio-log/<today>.md` under `## Glass & Fortune website — <HH:MM ET>` (Done / Next).
+     Add your entry to the end of the file. Never replace the whole file. Read the file first, keep every entry already in it, and add yours at the end. If the push is refused, pull, add your entry again at the end, and push.
   4. In the brain, run `python3 tools/build_dashboard.py`, publish `dashboard/index.html` to the dashboard link (brok3n-projects → Studio Dashboard), then commit and push the brain to main.
 - **No brain in this chat?** Attach it (add_repo brok3nbydesign/Claude-Brain, push access) or, on the laptop, use `%USERPROFILE%\Claude-Brain` (`git pull` first). If you truly can't, say "Brain not updated" in one line in your report; the morning job catches up from `PROGRESS.md`, so keep that file current and pushed.
 <!-- REPLY-STYLE -->
