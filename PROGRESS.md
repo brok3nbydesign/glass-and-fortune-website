@@ -12,17 +12,17 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 - The empty trailer box is gone until there is a video ID in `src/config.js`.
 - `npm run art` and `npm run dice` make the new pictures. `npm test` now also plays a hand and opens the pack, and can run in three parts side by side.
 - Checked: all 25 site checks and the 158 die physics cases pass; looked at 1920, 1440, 1024 and 390 px wide.
+- With the owner's yes, deleted the 39 old pictures and two old sections the page no longer used. They are still in the saved history. `npm run images` would make the old pictures again, so use `npm run art`.
 
 **Next**
 - Steam URL, trailer ID, `site_morrow_dropped.mp3`, social links, a look on a real phone.
-- With the owner's yes, delete what the page no longer uses: old pictures in `public/images` (`shot-*`, `step-*`, `parlour-*`, `charm_*`, `curio_*`, `morrow-420/760`, `tally-300/520`, `thread-lantern-*`, `trailer-poster-1280`) and `HowToPlay.jsx`, `Features.jsx`.
 
 **Decisions**
 - The playable hand shows no scores; the numbers belong to the game.
 - Companions are shown by portrait only, with no word on what they do.
 
 **Problems**
-- The old "die stays under the pointer" failure does not happen on this machine, before or after the change. Two checks did not allow for a slow machine or for the die sitting lower on the page; both fixed in the check, not the site.
+- The "die stays under the pointer" check can fail when the machine is busy (it did once with every check running at once) and passes when run alone. The die itself is fine. Two other checks did not allow for a slow machine or for the die sitting lower on the page; both fixed in the check, not the site.
 
 ## 15 Dec 2026
 
