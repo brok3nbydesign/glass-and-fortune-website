@@ -5,7 +5,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
-      <div className="container footer-inner">
+      <div className="wrap footer-inner">
         <a className="footer-logo" href="#top" aria-label="Glass & Fortune, back to top">
           <img src={assetUrl('images/logo-240.png')} alt="" width="240" height="108" loading="lazy" />
         </a>

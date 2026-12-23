@@ -19,6 +19,7 @@ const base = (process.env.BASE_PATH || '/').replace(/\/?$/, '/');
 const require = createRequire(import.meta.url);
 const {chromium} = require('playwright');
 const faces = JSON.parse(fs.readFileSync(path.join(root, 'scripts/glass_die.faces.json'), 'utf8')).faces;
+const {nameHand, explainHand, COLOURS, OPENING_ROLLS} = await import(new URL('../src/data/hands.js', import.meta.url));
 const ROLLS = Number(process.env.ROLLS || 12);
 
 const mime = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.glb': 'model/gltf-binary', '.txt': 'text/plain', '.xml': 'application/xml', '.json': 'application/json', '.svg': 'image/svg+xml'};
@@ -73,6 +74,16 @@ async function open(viewport, opts = {}) {
   await page.goto(url, {waitUntil: 'load'});
   return {ctx, page, errors};
 }
+/* Bring part of the page to the middle of the window at once, without the
+   page's own smooth scrolling. */
+const bring = async (page, sel) => {
+  await page.locator(sel).first().evaluate(el => el.scrollIntoView({block: 'center', behavior: 'instant'}));
+  await page.waitForTimeout(300);
+};
+const toTop = async page => { await page.evaluate(() => scrollTo({top: 0, behavior: 'instant'})); await page.waitForTimeout(300); };
+/* PART=desktop, phone or fallback runs one third of the checks, so the
+   three can run side by side. Without it everything runs. */
+const want = part => !process.env.PART || process.env.PART === part;
 const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 const waitResult = page => page.locator('.dice-face').waitFor({timeout: 40000});
 /* At rest: either a face is read, or the die is cocked against a rail (real
@@ -96,6 +107,7 @@ async function restedReadsTrue(page, label) {
 const shown = async page => Number(await page.locator('.dice-face').textContent());
 
 try {
+  if (want('desktop')) {
   const {ctx, page, errors} = await open({width: 1440, height: 900});
   await page.locator('.dice-stage.is-ready').waitFor({timeout: 60000});
 
@@ -142,6 +154,7 @@ try {
   });
 
   await check('The canvas over the page never swallows a click', async () => {
+    await toTop(page);
     for (const sel of ['.hero-actions .btn-brass', '.site-header nav a', '.hero-logo img']) {
       const b = await page.locator(sel).first().boundingBox();
       const onTop = await page.evaluate(([x, y]) => {
@@ -151,15 +164,12 @@ try {
       assert.ok(onTop, sel + ' is reachable through the overlay');
     }
     await page.locator('.site-header nav a').first().click({timeout: 4000});
-    /* put the hero back under the pointer for the tests that follow; the
-       link scrolls smoothly, so let it finish before overriding it */
-    await page.waitForTimeout(1200);
-    await page.evaluate(() => window.scrollTo(0, 0));
+    /* the link scrolls smoothly, so let it finish */
     await page.waitForTimeout(1200);
   });
 
   await check('Carried off the mat and dropped, the die is lost and Morrow fetches it back', async () => {
-    await page.locator('.dice-frame').scrollIntoViewIfNeeded();
+    await bring(page, '.dice-frame');
     await page.waitForTimeout(400);
     const start = await page.evaluate(() => __glassDie.inspect());
     await page.mouse.move(start.screen[0], start.screen[1]);
@@ -192,7 +202,7 @@ try {
   });
 
   await check('Pick up, carry and throw with the mouse', async () => {
-    await page.locator('.dice-frame').scrollIntoViewIfNeeded();
+    await bring(page, '.dice-frame');
     await page.waitForTimeout(300);
     const start = await page.evaluate(() => __glassDie.inspect());
     const [sx, sy] = start.screen;
@@ -220,6 +230,7 @@ try {
   });
 
   await check('A hard throw is limited; if it clears a rail it falls, and Morrow fetches it', async () => {
+    await bring(page, '.dice-frame');
     const frame = await page.locator('.dice-frame').boundingBox();
     const [sx, sy] = (await page.evaluate(() => __glassDie.inspect())).screen;
     const endX = frame.x + frame.width * 0.78, endY = frame.y + frame.height * 0.42;
@@ -286,12 +297,14 @@ try {
     const heard = [];
     fresh.page.on('response', r => { if (/audio\/voice\//.test(r.url())) heard.push(r.url().split('/').pop()); });
     await fresh.page.locator('.dice-stage.is-ready').waitFor({timeout: 60000});
+    await bring(fresh.page, '.dice-frame');
     await fresh.page.waitForTimeout(500);
     assert.equal(heard.length, 0, 'nothing of his is fetched before the visitor acts');
     const i = await fresh.page.evaluate(() => __glassDie.inspect());
     await fresh.page.mouse.move(i.screen[0], i.screen[1]);
     await fresh.page.mouse.down();
-    await fresh.page.waitForTimeout(900);
+    /* the recording is fetched on demand: give a slow machine time to ask */
+    for (let k = 0; k < 40 && !heard.length; k++) await fresh.page.waitForTimeout(200);
     assert.deepEqual(heard, ['site_morrow_first_pickup.mp3'], 'he speaks when the die is first picked up');
     assert.match(await fresh.page.innerText('.dice-morrow'), /Morrow/i, 'and the line is written out');
     await fresh.page.mouse.up();
@@ -331,12 +344,12 @@ try {
     await first.click();
     const box = page.locator('.lightbox');
     await box.waitFor();
-    assert.match(await box.locator('.lightbox-count').textContent(), /^1 \/ 6/);
+    assert.match(await box.locator('.lightbox-count').textContent(), /^1 \/ 8/);
     await page.keyboard.press('ArrowRight');
-    assert.match(await box.locator('.lightbox-count').textContent(), /^2 \/ 6/);
+    assert.match(await box.locator('.lightbox-count').textContent(), /^2 \/ 8/);
     await box.locator('.lightbox-prev').click();
     await box.locator('.lightbox-prev').click();
-    assert.match(await box.locator('.lightbox-count').textContent(), /^6 \/ 6/);
+    assert.match(await box.locator('.lightbox-count').textContent(), /^8 \/ 8/);
     const img = await box.locator('img').evaluate(el => ({ok: el.complete && el.naturalWidth > 0, alt: el.alt}));
     assert.ok(img.alt.length > 20);
     await page.keyboard.press('Escape');
@@ -350,6 +363,64 @@ try {
     const steam = await page.locator('.btn-brass').evaluateAll(els => els.map(e => ({tag: e.tagName, href: e.getAttribute('href')})));
     assert.ok(steam.length >= 4, 'wishlist in header, hero, mid-page and final section');
     for (const s of steam) assert.ok(s.tag === 'SPAN' || /^https:\/\/store\.steampowered\.com\//.test(s.href), JSON.stringify(s));
+  });
+
+  await check('Hands: all 24 names come out of the dice, best name wins', async () => {
+    const names = new Set();
+    const count = 6 ** 5;
+    const palettes = [[0, 0, 0, 0, 0], [0, 1, 2, 3, 4], [0, 0, 1, 2, 3]];
+    for (let n = 0; n < count; n++) {
+      const values = Array.from({length: 5}, (_, i) => Math.floor(n / 6 ** i) % 6 + 1);
+      for (const p of palettes) {
+        const {name} = nameHand(values.map((value, i) => ({value, colour: p[i]})));
+        assert.ok(explainHand(name).length > 5, name);
+        names.add(name);
+      }
+    }
+    assert.equal(names.size, 24, [...names].join(', '));
+    const hand = (v, c) => nameHand([...v].map((x, i) => ({value: +x, colour: +c[i]}))).name;
+    assert.equal(hand('55555', '00000'), 'Perfect Fortune');
+    assert.equal(hand('66666', '01235'), 'Prismatic Five');
+    assert.equal(hand('55552', '01234'), 'Spectrum Fourfold');
+    assert.equal(hand('65432', '00112'), 'Glass Run');
+    assert.equal(hand('12346', '00112'), 'Poor Omen');
+  });
+
+  await check('Bend a roll: turn, tint, recast, spend Favour, cast and roll again', async () => {
+    const dice = page.locator('.glass-die');
+    const label = i => dice.nth(i).getAttribute('aria-label');
+    const name = () => page.locator('.bend-hand strong').innerText();
+    const same = async want => assert.equal((await name()).toLowerCase(), want.toLowerCase());
+    const first = OPENING_ROLLS[0].map(d => `${COLOURS[d.colour]} ${d.value}`);
+    for (let i = 0; i < 5; i++) assert.equal(await label(i), first[i]);
+    await same('Spectrum Triad');
+    assert.equal(await page.locator('.plate-turn').isDisabled(), true, 'nothing to turn until a die is picked');
+    await dice.nth(3).click();
+    await page.locator('.plate-turn').click();
+    assert.equal(await label(3), 'Amber 5');
+    await same('Spectrum Fourfold');
+    await page.locator('.plate-tint').click();
+    assert.equal(await label(3), 'Violet 5');
+    await same('Fourfold');
+    await page.locator('.plate-recast').click();
+    assert.equal(await page.locator('.bend-favour .is-lit').count(), 0);
+    assert.equal(await page.locator('.plate-recast').isDisabled(), true, 'no Favour, no more bending');
+    await page.locator('.bend-result .btn').click();
+    assert.ok((await page.innerText('.bend-hint.is-morrow')).length > 10, 'Morrow has something to say');
+    await page.locator('.bend-result .btn').click();
+    assert.equal(await page.locator('.bend-favour .is-lit').count(), 3);
+    assert.equal(await label(0), 'Jade 3');
+  });
+
+  await check('The pack opens, a card comes forward, and the table notes light up', async () => {
+    assert.equal(await page.locator('.pack-stage.is-open').count(), 0);
+    await page.locator('.pack').click();
+    await page.waitForTimeout(1300);
+    await page.locator('.dealt button').nth(2).click();
+    assert.match(await page.innerText('.pack-note'), /Hush Bell/);
+    await page.locator('.tour-notes button').first().click();
+    assert.equal(await page.locator('.tour-screen.is-lit').count(), 1);
+    assert.equal(misses.length, 0, 'missing files: ' + misses.join(', '));
   });
 
   await check('Rendering stops while the die is off screen', async () => {
@@ -367,8 +438,9 @@ try {
     assert.deepEqual(errors, []);
   });
   await ctx.close();
+  }
 
-  for (const [w, h] of [[390, 844], [360, 740], [768, 1024]]) {
+  for (const [w, h] of !want('phone') ? [] : [[390, 844], [360, 740], [768, 1024]]) {
     const m = await open({width: w, height: h}, {touch: true});
     await m.page.locator('.dice-stage.is-ready').waitFor({timeout: 60000});
     await check(`Phone/tablet ${w}x${h}: no sideways scroll, die reachable, nothing overlaps the copy`, async () => {
@@ -383,7 +455,7 @@ try {
     });
     if (w === 390) {
       await check('Touch: drag the die with a finger; the page does not scroll while held', async () => {
-        await m.page.locator('.dice-frame').scrollIntoViewIfNeeded();
+        await bring(m.page, '.dice-frame');
         await m.page.waitForTimeout(600);
         const [sx, sy] = (await m.page.evaluate(() => __glassDie.inspect())).screen;
         const scroll0 = await m.page.evaluate(() => scrollY);
@@ -404,7 +476,7 @@ try {
     await m.ctx.close();
   }
 
-  {
+  if (want('fallback')) {
     const f = await open({width: 1280, height: 800}, {noWebgl: true});
     await check('Without WebGL the hero shows a still and the site still works', async () => {
       await f.page.locator('.dice-still img').waitFor();
@@ -417,11 +489,12 @@ try {
     await f.ctx.close();
   }
 
-  {
+  if (want('fallback')) {
     const r = await open({width: 1280, height: 800}, {reducedMotion: 'reduce'});
     await r.page.locator('.dice-stage.is-ready').waitFor({timeout: 60000});
     await check('Reduced motion: sections are shown without animation and the die still rolls', async () => {
-      assert.equal(await r.page.locator('.reveal:not(.is-visible)').count(), 0);
+      assert.ok(await r.page.locator('.steps').evaluate(el => getComputedStyle(el).opacity === '1'));
+      assert.ok(await r.page.locator('.fx-roll').first().evaluate(el => parseFloat(getComputedStyle(el).animationDuration) < 0.01));
       await r.page.locator('.dice-buttons .btn').click();
       await waitRest(r.page);
       await restedReadsTrue(r.page, 'reduced motion');

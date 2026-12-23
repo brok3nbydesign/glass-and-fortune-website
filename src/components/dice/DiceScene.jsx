@@ -168,7 +168,7 @@ const SDF_GLSL = /* glsl */`
 
 function glassTopMaterial(velvet, uniforms, steps) {
   const m = new THREE.MeshPhysicalMaterial({
-    map: velvet, color: '#a3acd6', roughness: 0.95, metalness: 0,
+    map: velvet, color: '#5f6fa8', roughness: 0.95, metalness: 0,
     clearcoat: 0.3, clearcoatRoughness: 0.035, envMapIntensity: 0.08,
   });
   m.onBeforeCompile = shader => {
@@ -794,12 +794,12 @@ function World({bounds, lowPower, ...props}) {
   useEffect(() => { if (sim.bounds !== bounds) sim.setBounds(bounds); }, [sim, bounds]);
 
   const materials = useMemo(() => {
-    const walnut = new THREE.MeshStandardMaterial({map: textures.walnut, roughness: 0.42, metalness: 0.05, color: '#d8b490'});
+    const walnut = new THREE.MeshStandardMaterial({map: textures.walnut, roughness: 0.72, metalness: 0.05, color: '#a8744a'});
     return {
       glassTop: glassTopMaterial(textures.velvet, uniforms, lowPower ? 10 : 16),
       walnut,
       walnutMirror: reflectionCopy(walnut, 1.6),
-      brass: new THREE.MeshStandardMaterial({color: '#d6aa62', metalness: 1, roughness: 0.3}),
+      brass: new THREE.MeshStandardMaterial({color: '#b8773f', metalness: 1, roughness: 0.34}),
     };
   }, [textures, uniforms, lowPower]);
   useEffect(() => () => {

@@ -12,11 +12,15 @@
     "build": "vite build",
     "preview": "vite preview --port 4173",
     "images": "node scripts/prepare-images.mjs",
+    "art": "node scripts/prepare-web-art.mjs",
+    "dice": "node scripts/render-dice.mjs",
     "test": "node scripts/check-site.mjs",
     "test:physics": "node scripts/die-physics-test.mjs"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.19.2",
+    "@fontsource-variable/cinzel": "^5.3.1",
+    "@fontsource-variable/gelasio": "^5.3.1",
     "@react-three/fiber": "^9.8.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

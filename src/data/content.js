@@ -3,108 +3,109 @@
    Edit the words freely; keep the facts true to the build you ship. */
 
 export const HERO = {
-  kicker: 'A roguelike game of loaded fate',
-  tagline: 'Bend the roll. Build the hand. Cheat fate.',
+  tagline: ['Bend the roll.', 'Build the hand.', 'Cheat fate.'],
   description:
-    'Five glass dice wait on Morrow’s table. Turn a number, tint a colour, spend your Favour wisely — and cast a hand strong enough to survive twelve Readings.',
+    'A roguelike dice game in a candlelit parlour. Roll five glass dice, change what they say, and talk your way through twelve Readings with a cat who has seen every trick.',
   invitation: 'Go on. Pick it up.',
 };
 
 export const ABOUT = {
-  eyebrow: 'The Game',
   title: 'Fortune can be persuaded.',
   paragraphs: [
-    'Take a seat in a candlelit Victorian parlour. Morrow presides over the table, Tally keeps the figures, and five glass dice wait for your hand.',
-    'Every die carries a number and a colour, and both count. Line up matching numbers, chase a run, stain a whole hand one colour or scatter it across all six. Then, before you cast, bend the roll — one deliberate change at a time.',
-    'Each fortune is a run of twelve Readings with rising targets and new Table Rules. Collect strange Charms and clever Curios, find the combinations they make together, and decide when the hand in front of you is good enough to keep.',
+    'Every die on Morrow’s table carries a number and a colour, and both of them count. Match the numbers, chase a run, stain the whole hand one colour, or get five colours that never repeat.',
+    'The roll is only where it starts. Before you cast, you may bend it, one careful change at a time, until bad luck looks a lot like a plan.',
   ],
-  pillars: [
-    {title: 'Your choice, not your luck', text: 'The roll is only the start. What you do with it decides the score.'},
-    {title: 'A fortune of your own', text: 'Different Charms, Curios and paths make every run play differently.'},
-    {title: 'One more cast', text: 'Short, tense Readings that are easy to start and hard to put down.'},
-  ],
+  mat: 'This one came off the table. Drag it, throw it, try to lose it.',
+};
+
+/* The table you can try. `colour` counts along the Tint order in hands.js. */
+export const BEND = {
+  title: 'Bend a roll yourself.',
+  intro: 'You have three Favour. Pick a die, change it, and watch the hand change its name.',
+  firstHint: 'Try this: pick the Amber four, then press Turn.',
+  hint: 'Pick a die to bend it, or cast what you have.',
+  picked: 'Now change it, or pick another.',
+  spent: 'No Favour left. Time to cast.',
+  /* What Morrow says when you cast: best hands first */
+  lines: {
+    grand: ['I had a speech prepared for when that happened. I have forgotten it.', 'Do not look so innocent. I saw what you did.'],
+    fine: ['That will do very nicely.', 'Better than it was. That is the whole trick.'],
+    plain: ['Respectable. The dice have had worse company.', 'It will hold. Lean on it gently.'],
+    poor: ['We shall call that a warm-up.', 'Tally has written it down very small.'],
+  },
 };
 
 export const STEPS = [
-  {
-    n: 'I',
-    title: 'Roll the glass',
-    text: 'Five dice land on the table. Each shows a number from one to six and one of six glass colours.',
-    image: 'step-roll',
-    alt: 'Five glass dice on the Glass & Fortune table, four green and one amber',
-  },
-  {
-    n: 'II',
-    title: 'Bend the roll',
-    text: 'Pick a die and spend Favour: TURN raises its number, TINT shifts its colour, RECAST gambles on both.',
-    image: 'step-bend',
-    alt: 'The TURN, TINT and RECAST controls under the current hand',
-  },
-  {
-    n: 'III',
-    title: 'Cast your hand',
-    text: 'Numbers and colours combine into hands. Your Charms and Curios add their bonuses one by one.',
-    image: 'step-cast',
-    alt: 'A cast scoring a Stained Full House with Charm bonuses added',
-  },
-  {
-    n: 'IV',
-    title: 'Beat the Reading',
-    text: 'Reach the target within three casts to move on, spend your Shards, and press toward the last Reading.',
-    image: 'step-reading',
-    alt: 'The Reading score bar filling toward its target',
-  },
+  {title: 'Roll', text: 'Five glass dice, each with a number and one of six colours.'},
+  {title: 'Bend', text: 'Spend Favour to turn a number, tint a colour, or recast a die and hope.'},
+  {title: 'Cast', text: 'Score the hand. Your Charms and Curios pile on, one after another.'},
+  {title: 'Survive', text: 'Reach the target before your casts run out and the next Reading opens.'},
 ];
 
-export const FEATURES = [
-  {
-    id: 'glass',
-    eyebrow: 'Glass with two faces',
-    title: 'Numbers and colours, read together.',
-    text: 'A Pair, a Triad, a Glass Run, a Full House, Five of Fortune. Make it all one colour and the glass is Stained; make it five different colours and it becomes a Spectrum hand. Every die you change can open a better reading of the same roll.',
-    image: 'shot-late',
-    alt: 'A late Reading with five dice of five different colours forming a Spectrum Fourfold',
-  },
-  {
-    id: 'cabinet',
-    eyebrow: 'Charms & Curios',
-    title: 'Build a fortune around your choices.',
-    text: 'Charms are lasting powers that reward the patterns you chase, and some grow every time they fire. Curios are tools for the right moment: set a number, change a colour, move a pip, rescue a hand. Find the ones that work together.',
-    image: 'shot-cabinet',
-    alt: 'The Curio Cabinet offering Lucky Cup, with Morrow beside it',
-    cards: ['charm_monochrome_moth', 'charm_rainbow_thread', 'curio_velvet_glove', 'curio_lucky_cup', 'charm_hush_bell', 'curio_glass_leech'],
-  },
-  {
-    id: 'scoring',
-    eyebrow: 'The payoff',
-    title: 'Watch the combination unfold.',
-    text: 'Cast, and the hand scores one contribution at a time: the base hand first, then each Charm and Curio that answers it, with its card lighting up and a rising glass note. You always see what helped, and what could be stronger next time.',
-    image: 'shot-summary',
-    alt: 'The score breakdown for a Stained Full House showing the base hand, Monochrome Moth and Twin Flame',
-  },
-  {
-    id: 'readings',
-    eyebrow: 'Twelve Readings',
-    title: 'The table grows stranger as you go.',
-    text: 'Every Reading raises the target and lays down a new Table Rule. Fortune Threads reshape the road ahead, and later dice can arrive scarred. Survive the full sequence, or return to the table with a different plan.',
-    image: 'thread-lantern',
-    alt: 'Fortune Thread artwork: the Prism Lantern',
-  },
+/* `box` is the part of the screenshot each note lights up: left, top, width
+   and height, in per cent. */
+export const TABLE_NOTES = [
+  {title: 'The target', text: 'Every Reading asks for more than the last one did.', box: [23.4, 15.6, 53.4, 9]},
+  {title: 'The Table Rule', text: 'Each Reading brings its own, and it can turn a safe plan sour.', box: [85, 6, 14.4, 17.6]},
+  {title: 'Your Charms', text: 'Lasting powers that reward the patterns you chase. Some grow as they go.', box: [0.8, 25.4, 13.4, 37.4]},
+  {title: 'Your Curios', text: 'One-use tricks for the moment it all goes wrong.', box: [8, 79, 21, 17.4]},
+  {title: 'The hand you hold', text: 'Always named, always added up before you commit.', box: [27.7, 61.6, 44.4, 13.6]},
 ];
 
-export const HOSTS = {
-  eyebrow: 'Your hosts',
-  title: 'Morrow keeps the table. Tally keeps the figures.',
-  text: 'A soft-spoken figure in a beaked mask deals your fortune, comments on your choices and announces your hands. A little clockwork companion keeps count. The parlour is theirs; the gamble is yours.',
+export const CARDS = {
+  title: 'Break the seal.',
+  text: 'Card packs fill your collection with Charms and Curios, and everything you pull can turn up in your next fortune. The fun is in finding two that were never meant to meet.',
+  button: 'Open the pack',
+  opened: 'Yours to keep. Pick a card for a closer look.',
+  /* Kind and name as printed on the card */
+  list: [
+    {id: 'velvet-glove', name: 'Velvet Glove', kind: 'Curio'},
+    {id: 'rainbow-thread', name: 'Rainbow Thread', kind: 'Charm'},
+    {id: 'hush-bell', name: 'Hush Bell', kind: 'Charm'},
+    {id: 'monochrome-moth', name: 'Monochrome Moth', kind: 'Charm'},
+    {id: 'lucky-cup', name: 'Lucky Cup', kind: 'Curio'},
+    {id: 'hourglass', name: 'Hourglass', kind: 'Curio'},
+  ],
+};
+
+export const PAYOFF = {
+  title: 'Then the whole table answers.',
+  text: 'Cast, and the score climbs one card at a time: first the hand, then every Charm that recognises it, each with its own flash of light and a rising glass note.',
+  image: 'payoff',
+  alt: 'A cast being scored: a Spectrum Fourfold followed by the five bonuses it set off, for a total of 2,081',
+};
+
+export const MORROW = {
+  title: 'Morrow would like a word.',
+  paragraphs: [
+    'He is a cat, a dealer and a gentleman, probably in that order. He keeps the table, remarks on your choices, and between Readings he is open to offers.',
+    'Trade him a card you have outgrown, pick through the Curio Cabinet, then sit back down. Tally, the clockwork mouse, keeps the figures and is never wrong about them.',
+  ],
+};
+
+export const LEDGER = {
+  title: 'Twelve Readings, written in his book.',
+  text: 'From First Omen to The Last Light, each Reading has its own name and its own temper. Clear one and Morrow presses his seal beside it. Fail one and the evening ends there.',
+  alt: 'Morrow’s Ledger, an open book listing the twelve Readings, with red wax seals beside the ones already cleared and an owl’s portrait on the facing page',
+};
+
+export const COMPANIONS = {
+  title: 'Choose who sits beside you.',
+  text: 'Nobody should face fate alone. Bring a companion to the table and the evening bends to suit their character. Ambrose plays it straight. The others have ideas.',
+  cta: 'There is a chair waiting.',
+  /* In the order they stand on the game's own screen */
+  faces: ['owl', 'otter', 'tortoise', 'magpie', 'raccoon', 'hare', 'chameleon', 'fox', 'peacock', 'squirrel', 'mole', 'octopus'],
 };
 
 export const GALLERY = [
-  {id: 'shot-title', caption: 'The parlour opens', alt: 'Glass & Fortune title screen in Morrow’s parlour, with the logo, menu and five glowing glass dice on a velvet table'},
-  {id: 'shot-table', caption: 'A Stained Full House on the table', alt: 'Gameplay: four green dice and one amber die, Charms on the left, Curios on the right and the current hand reading Stained Full House'},
-  {id: 'shot-summary', caption: 'Bonuses add up one by one', alt: 'The scoring breakdown showing base points, Monochrome Moth and Twin Flame adding to a cast score of 1,799'},
-  {id: 'shot-starter', caption: 'Choose your first Charm', alt: 'The starter Charm choice with Monochrome Moth in the centre and Morrow speaking'},
-  {id: 'shot-cabinet', caption: 'The Curio Cabinet', alt: 'The Curio Cabinet shop with Lucky Cup on offer for five Shards'},
-  {id: 'shot-late', caption: 'Final cast of a late Reading', alt: 'Reading eleven, a final cast with five differently coloured dice forming a Spectrum Fourfold'},
+  {id: 'screen-table', caption: 'A Spectrum Fourfold, ready to cast', alt: 'Gameplay: five glass dice in five colours on navy felt set into a leather table, with Charms at both sides and Curios along the bottom'},
+  {id: 'screen-bend', caption: 'Choosing which die to tint', alt: 'The Amber die picked out, with the Tint order shown above the dice and the Turn, Tint and Recast buttons lit below'},
+  {id: 'screen-scoring', caption: 'A Charm joins the score', alt: 'The Tuning Fork card glowing in the middle of the screen as it adds to the score'},
+  {id: 'screen-cards', caption: 'Fresh from the pack', alt: 'Three new cards, Dye Pot, Mosaic Tongs and Twin Clasp, laid out beside Morrow and his pointer'},
+  {id: 'screen-trade', caption: 'Across Morrow’s table', alt: 'Morrow seated in a red velvet chair by candlelight, with a hand of cards laid out for a trade'},
+  {id: 'screen-cabinet', caption: 'The Curio Cabinet', alt: 'The Curio Cabinet between Readings, with Lucky Cup on top of the deck and Morrow standing by'},
+  {id: 'screen-late', caption: 'Five sixes, five colours', alt: 'Reading ten: five sixes in five different colours, a hand called Prismatic Five'},
+  {id: 'screen-companions', caption: 'Pick your companion', alt: 'Ambrose the Owl standing under a bronze arch, with a row of other animal companions waiting below'},
 ];
 
 /* Shown when the die settles. Two per face so a repeat throw reads fresh.
@@ -146,5 +147,5 @@ export const MORROW_SITE = {
 
 export const FINAL_CTA = {
   title: 'The table is waiting.',
-  text: 'Wishlist Glass & Fortune on Steam to hear the moment the parlour opens its doors.',
+  text: 'Glass & Fortune is coming to Steam. Morrow says he will leave a candle in the window.',
 };

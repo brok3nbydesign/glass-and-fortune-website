@@ -84,16 +84,15 @@ export default function Gallery() {
   const close = useCallback(() => setOpen(-1), []);
 
   return (
-    <section className="section gallery" id="gallery" aria-labelledby="gallery-title">
-      <div className="container">
-        <header className="section-head reveal">
-          <p className="eyebrow">Gallery</p>
+    <section className="gallery" id="gallery" aria-labelledby="gallery-title">
+      <div className="wrap wrap-wide">
+        <header className="gallery-head">
           <h2 id="gallery-title">Straight from the table.</h2>
-          <p className="section-intro">Every image is a screenshot from the game in development.</p>
+          <p>Screenshots from the game as it stands today, still in the making.</p>
         </header>
         <ul className="gallery-grid">
           {GALLERY.map((g, i) => (
-            <li key={g.id} className={`reveal${i === 0 ? ' is-wide' : ''}`}>
+            <li key={g.id} className={i === 0 ? 'is-wide' : undefined}>
               <button type="button" className="gallery-item" onClick={() => setOpen(i)} aria-label={`View larger: ${g.caption}`}>
                 <Picture id={g.id} widths={[640, 1280]} sizes={i === 0 ? '(max-width: 700px) 92vw, 760px' : '(max-width: 700px) 92vw, 380px'} alt={g.alt} width="1280" height="720" />
                 <span className="gallery-caption">{g.caption}</span>

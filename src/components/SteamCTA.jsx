@@ -1,20 +1,20 @@
 import {FINAL_CTA} from '../data/content.js';
-import {RELEASE_LABEL} from '../config.js';
 import {assetUrl} from '../assetUrl.js';
+import Picture from './Picture.jsx';
 import WishlistButton from './WishlistButton.jsx';
 
 export default function SteamCTA() {
   return (
-    <section className="section final-cta" id="wishlist" aria-labelledby="final-title">
-      <div className="final-backdrop" aria-hidden="true">
-        <img src={assetUrl('images/parlour-1712.webp')} srcSet={`${assetUrl('images/parlour-960.webp')} 960w, ${assetUrl('images/parlour-1712.webp')} 1712w`} sizes="100vw" alt="" loading="lazy" />
-      </div>
-      <div className="container final-inner reveal">
-        <img className="final-logo" src={assetUrl('images/logo-520.webp')} alt="Glass & Fortune" width="520" height="234" loading="lazy" />
-        <p className="release-badge">{RELEASE_LABEL}</p>
-        <h2 id="final-title">{FINAL_CTA.title}</h2>
-        <p className="final-text">{FINAL_CTA.text}</p>
-        <WishlistButton size="btn-large" />
+    <section className="farewell" id="wishlist" aria-labelledby="final-title">
+      <div className="wrap farewell-grid">
+        <Picture className="farewell-tally" id="tally-new" widths={[240, 480]} sizes="(max-width: 900px) 30vw, 220px" alt="Tally, a small clockwork mouse" width="480" height="800" />
+        <div className="farewell-copy">
+          <img src={assetUrl('images/logo-520.webp')} alt="Glass & Fortune" width="520" height="234" loading="lazy" />
+          <h2 id="final-title">{FINAL_CTA.title}</h2>
+          <p>{FINAL_CTA.text}</p>
+          <WishlistButton size="btn-large" />
+        </div>
+        <Picture className="farewell-morrow" id="morrow-bow" widths={[420, 820]} sizes="(max-width: 900px) 56vw, 400px" alt="Morrow tipping his hat goodbye" width="820" height="1262" />
       </div>
     </section>
   );

@@ -11,12 +11,15 @@ This folder is **only the website**. It contains no game code. The game stays in
 | Section | What it shows |
 |---|---|
 | Header | Logo, The Game, How to Play, Gallery, Wishlist button. Becomes a menu button on phones. |
-| Opening (hero) | Logo, tagline, short description, Wishlist and Watch gameplay buttons, and the card table with the glass die. |
-| The Game | What you do and why it is worth another round, Morrow and Tally. |
-| How to Play | Four illustrated steps, cut from real screenshots. |
-| Features | Four sections about the dice, Charms & Curios, scoring and the twelve Readings, plus a mid-page Wishlist button. |
-| Gameplay trailer | A 16:9 video area. Shows a "trailer is being cut" card until you add a YouTube video. |
-| Gallery | Six real screenshots that open full screen (arrows, keyboard and swipe all work). |
+| Opening (hero) | The parlour painting with the logo, tagline, short description, the Wishlist button and Play a hand (Watch the trailer once there is one). |
+| The Game | What the game is about, beside the tray with the glass die to throw. |
+| How to Play | A hand visitors can really play: five dice, three Favour, Turn, Tint, Recast, and the game's own names for the hands. Four short steps below. |
+| The table | The real game table, with notes that light up each part, and the score count. |
+| Card packs | A sealed pack that opens into six real cards. |
+| Morrow and the ledger | Morrow at his table, then his book of twelve Readings. |
+| Companions | Ambrose and the other portraits, with a Wishlist button. |
+| Trailer | Left out of the page until you add a YouTube video. |
+| Gallery | Eight real screenshots that open full screen (arrows, keyboard and swipe all work). |
 | Closing section | Logo, "Coming Soon" and a final Wishlist button. |
 | Footer | Brok3n by Design link, Steam and social links once set, copyright. |
 
@@ -41,7 +44,7 @@ You need **Node.js** (version 22.12 or newer; you already have it for the game's
 Open PowerShell and go to the website folder:
 
 ```bash
-cd C:\glass-and-fortune-website
+cd <the folder this project is in>
 ```
 
 First time only, install the building blocks:
@@ -76,7 +79,7 @@ Run the automatic checks (build first):
 npm test
 ```
 
-They open the site in Chrome behind the scenes, using a tool called Playwright, and check navigation, the gallery, the Steam buttons, the phone layout, the no-WebGL fallback, carrying the die off the mat, Morrow's voice, and that the die always reports the face that is really up. The last run passed all 21 checks. If Chrome's built-in software graphics break after an update, run `TEST_GPU=1 npm test` to use the graphics card instead.
+They open the site in Chrome behind the scenes, using a tool called Playwright, and check navigation, the gallery, the Steam buttons, the phone layout, the no-WebGL fallback, carrying the die off the mat, Morrow's voice, and that the die always reports the face that is really up. They also play a hand at the How to Play table and open the card pack. To go faster, run the three parts side by side with `PART=desktop`, `PART=phone` and `PART=fallback` in front of `npm test`. If Chrome's built-in software graphics break after an update, run `TEST_GPU=1 npm test` to use the graphics card instead.
 
 ## 4. Updating the artwork and screenshots
 
@@ -98,7 +101,12 @@ The site never reads the game folder while it runs. Two helper scripts copy what
 
    Everything lands in `public/images`, `public/models` and `public/favicon`. The list of art files it uses is at the top of `scripts/prepare-images.mjs`.
 
-When the dice look changes in the game, re-run both, then build and publish.
+3. **The new art (Dec 2026)** came as one folder of full-size pictures. Put it in `raw-captures/web-art/` (never uploaded) and run `npm run art`; the file names it expects are in `scripts/prepare-web-art.mjs`. This makes nearly everything on the page now, so use it rather than `npm run images`, which would write the old logo and sharing picture back.
+4. **The dice in the How to Play table** are drawn from the game's own die model: `npm run dice`.
+
+When the dice look changes in the game, re-run what changed, then build and publish.
+
+Fonts: **Cinzel** (titles, as in the game) and **Gelasio** (text, the same shapes as Georgia, so phones match). Both are free to use and sell under the SIL Open Font License 1.1, and are served from the site itself.
 
 ## 5. How the glass die works
 
@@ -124,7 +132,7 @@ The site publishes itself each time you upload changes to GitHub. You need a Git
 
 ### First time
 
-1. Open **GitHub Desktop** and choose **File → Add local repository**. Pick `C:\glass-and-fortune-website`. It is already a Git repository with the site committed, so **don't** use "New repository" and don't create one on github.com first.
+1. Open **GitHub Desktop** and choose **File → Add local repository**. Pick the project folder. It is already a Git repository with the site committed, so **don't** use "New repository" and don't create one on github.com first.
 2. Press **Publish repository**. Keep the name `glass-and-fortune-website` and **untick "Keep this code private"**: on a free GitHub account, Pages only publishes public repositories. Anyone can then see this website's code and images, which is fine, they're already on the public site. **Never add the game folder (`C:\lumina_dice`) to it.**
 3. On github.com open the new repository → **Settings → Pages**. Under **Build and deployment → Source**, choose **GitHub Actions**.
 4. Open the **Actions** tab. The first **Deploy website** run probably failed, because Pages wasn't switched on yet when it started. Open it and press **Re-run all jobs** (or choose **Deploy website → Run workflow**). It takes a few minutes. A green tick means it worked; a red cross shows exactly which step failed.
@@ -206,10 +214,13 @@ glass-and-fortune-website/
 ├── scripts/
 │   ├── capture-game-screenshots.mjs   screenshots from the real game
 │   ├── prepare-images.mjs             art → web images
+│   ├── prepare-web-art.mjs            the Dec 2026 art → web images
+│   ├── render-dice.mjs                the 36 dice pictures
 │   └── check-site.mjs                 the automatic checks
 ├── src/
 │   ├── config.js                  Steam link, trailer, domain, socials
 │   ├── data/content.js            all the words
+│   ├── data/hands.js              the names of the hands and the six colours
 │   ├── components/                one file per page section
 │   │   └── dice/                  the 3D table, die and its sound
 │   └── styles/global.css          colours, type and layout

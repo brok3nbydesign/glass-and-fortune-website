@@ -2,6 +2,29 @@
 
 Newest first. One entry per work session: Done / Next / Decisions / Problems.
 
+## 23 Dec 2026
+
+**Done**
+- Rebuilt the page around the game's new look, on the branch `claude/vigilant-albattani-mfcphy`. **Not live yet**; it waits for the owner's yes.
+- The opening is the new parlour painting. Leather, navy felt and bronze cord, cut from the game's own board, run through the page. Titles are in Cinzel, like the game.
+- New: a hand visitors can play (Turn, Tint, Recast, with the game's 24 hand names), the table with notes that light up, a pack that opens into six real cards, Morrow at his table, the ledger of twelve Readings, the companions, and a new goodbye. Eight new screenshots in the gallery. New picture for shared links.
+- Words brought up to date from the game's facts sheet: six colours, Curios are used once, packs instead of a starter Charm.
+- The empty trailer box is gone until there is a video ID in `src/config.js`.
+- `npm run art` and `npm run dice` make the new pictures. `npm test` now also plays a hand and opens the pack, and can run in three parts side by side.
+- Checked: all 25 site checks and the 158 die physics cases pass; looked at 1920, 1440, 1024 and 390 px wide.
+
+**Next**
+- Owner looks at the preview and says yes; then merge to `main`, which publishes it.
+- Steam URL, trailer ID, `site_morrow_dropped.mp3`, social links, a look on a real phone.
+- With the owner's yes, delete what the page no longer uses: old pictures in `public/images` (`shot-*`, `step-*`, `parlour-*`, `charm_*`, `curio_*`, `morrow-420/760`, `tally-300/520`, `thread-lantern-*`, `trailer-poster-1280`) and `HowToPlay.jsx`, `Features.jsx`.
+
+**Decisions**
+- The playable hand shows no scores; the numbers belong to the game.
+- Companions are shown by portrait only, with no word on what they do.
+
+**Problems**
+- The old "die stays under the pointer" failure does not happen on this machine, before or after the change. Two checks did not allow for a slow machine or for the die sitting lower on the page; both fixed in the check, not the site.
+
 ## 15 Dec 2026
 
 **Done**
