@@ -6,11 +6,11 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 
 **Done**
 - The trailer is live on the page, with the owner's yes: "See the glass in motion", above the gallery. The opening's second button is now "Watch the trailer". The video is Unlisted on YouTube and allowed on other sites.
-- Email reminder live, with the owner's yes (Kit form 10378823): "Remind me" at the bottom of the page, with a short privacy note. The Steam buttons then read "Get the Steam reminder" and lead to it. It goes away once `STEAM_URL` is set. People are promised two emails, no more: Steam page open and launch day (owner's choice). The owner tried the form on Kit's own page and the confirmation email arrived. A sign-up on the live site with a new address also got its email, after a wait.
+- Email reminder live, with the owner's yes (Kit form 10378823): "Remind me" at the bottom of the page, with a short privacy note. The Steam buttons then read "Get the Steam reminder" and lead to it. It goes away once `STEAM_URL` is set. People are promised two emails, no more: Steam page open and launch day (owner's choice). The owner tried the form on Kit's own page and the confirmation email arrived. A sign-up on the live site with a new address also got its email, after a wait. The message after signing up now says to search for "Glass & Fortune"; live with the owner's yes. Kit's confirmation email has Morrow's words, the game's name in the subject and the studio's name as sender.
 
 **Next**
 - Owner saves the two approved reminder emails in Kit as drafts (kept with the studio notes; not recorded).
-- Clearer after-sign-up message (search for "Glass & Fortune") is ready on the branch; goes live with the owner's yes. The owner is putting Morrow's words in Kit's confirmation email.
+- Set up sending from the studio's own domain in Kit before the first reminder email.
 - Set the video to Public once the Steam page is live.
 
 **Decisions**
