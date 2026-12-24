@@ -14,7 +14,7 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 - The play button sits on the parlour painting, because the table screenshot is already the first gallery picture.
 
 **Problems**
-- Found and fixed on the branch (the live site still has it): with the tray near the top of the screen, carrying the die far below it made the die shrink, shake and leave the pointer. It now follows at every height. This was the on-and-off "die stays under the pointer" check failure; it was a real fault, not a busy machine.
+- Found, fixed and put live the same day, with the owner's yes: with the tray near the top of the screen, carrying the die far below it made the die shrink, shake and leave the pointer. It now follows at every height. This was the on-and-off "die stays under the pointer" check failure; it was a real fault, not a busy machine.
 
 ## 23 Dec 2026
 
