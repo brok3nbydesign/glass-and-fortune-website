@@ -18,7 +18,7 @@ export const STEAM_URL = '';
    the form's address, https://app.kit.com/forms/designers/1234567/edit.
    Empty leaves the sign-up out of the page. It also goes away by itself once
    STEAM_URL is set, because Wishlist does the job from then on. */
-export const KIT_FORM_ID = '';
+export const KIT_FORM_ID = '10378823';
 
 /* The YouTube video ID of the trailer: the part after "v=" in
    https://www.youtube.com/watch?v=XXXXXXXXXXX. Empty leaves the trailer section out of the page. */
