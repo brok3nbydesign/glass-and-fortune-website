@@ -157,7 +157,7 @@ export const REMINDER = {
   button: 'Remind me',
   sending: 'Sending…',
   doneTitle: 'One more step.',
-  done: 'Open the email that was just sent to you and confirm your address. Look in the spam folder if it isn’t there.',
+  done: 'Open the email that was just sent to you and press the button to confirm. Not in your inbox? Check spam and your other folders, or search for “Glass\u00a0&\u00a0Fortune”.',
   error: 'That address didn’t go through. Check the spelling and try again.',
   privacyTitle: 'How your email is used',
   privacy: 'Your address is used to send you two emails: one when the Glass & Fortune page opens on Steam and one on launch day. Before those, you get one to confirm it’s really you. It is never sold.',

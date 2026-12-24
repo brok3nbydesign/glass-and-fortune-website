@@ -10,7 +10,7 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 
 **Next**
 - Owner saves the two approved reminder emails in Kit as drafts (kept with the studio notes; not recorded).
-- Morrow's words for Kit's confirmation email are written; the owner hasn't found where Kit edits it, so it uses Kit's standard text.
+- Clearer after-sign-up message (search for "Glass & Fortune") is ready on the branch; goes live with the owner's yes. The owner is putting Morrow's words in Kit's confirmation email.
 - Set the video to Public once the Steam page is live.
 
 **Decisions**
