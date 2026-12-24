@@ -30,6 +30,7 @@ This folder is **only the website**. It contains no game code. The game stays in
 | Setting | What to put in it |
 |---|---|
 | `STEAM_URL` | Your public Steam page, e.g. `'https://store.steampowered.com/app/1234560/Glass__Fortune/'`. While it is empty every Wishlist button says **"Coming Soon to Steam"** and links nowhere, so nobody lands on a missing page. Once filled in, every Wishlist button becomes **"Wishlist on Steam"** and open the store. |
+| `KIT_FORM_ID` | The number of your Kit form (the digits in its address). It turns on the "Remind me" email sign-up at the bottom of the page and points the Steam buttons at it. Empty hides it; setting `STEAM_URL` also hides it. |
 | `TRAILER_YOUTUBE_ID` | The code after `v=` in your YouTube link. For `https://www.youtube.com/watch?v=AbC123xyz` it is `'AbC123xyz'`. Nothing loads from YouTube until a visitor presses play, and it never plays sound on its own. |
 | `SITE.url` | Your domain once connected, e.g. `'https://glassandfortune.com'` (no slash at the end). This switches on the canonical link, the sitemap and full addresses for social-media previews. |
 | `RELEASE_LABEL` | Stays `'Coming Soon'` until you have a confirmed date. |

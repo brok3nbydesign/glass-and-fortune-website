@@ -360,9 +360,35 @@ try {
 
   await check('Trailer loads nothing from YouTube until asked; Steam buttons never link nowhere', async () => {
     assert.equal(await page.locator('#trailer iframe').count(), 0);
-    const steam = await page.locator('.btn-brass').evaluateAll(els => els.map(e => ({tag: e.tagName, href: e.getAttribute('href')})));
-    assert.ok(steam.length >= 4, 'wishlist in header, hero, mid-page and final section');
-    for (const s of steam) assert.ok(s.tag === 'SPAN' || /^https:\/\/store\.steampowered\.com\//.test(s.href), JSON.stringify(s));
+    const steam = await page.locator('.btn-brass:not([type="submit"])').evaluateAll(els => els.map(e => ({tag: e.tagName, href: e.getAttribute('href')})));
+    const reminder = await page.locator('#remind').count();
+    assert.ok(steam.length + reminder >= 4, 'wishlist in header, hero, mid-page and final section');
+    for (const s of steam) assert.ok(s.tag === 'SPAN' || (reminder && s.href === '#remind') || /^https:\/\/store\.steampowered\.com\//.test(s.href), JSON.stringify(s));
+  });
+
+  /* Kit is stood in for here, so a test never adds a real address. */
+  if (await page.locator('#remind').count()) await check('Email reminder: sends to Kit, explains a refusal, says what to do next', async () => {
+    let answer = {status: 'failed', errors: {}}, sent = [];
+    await page.route('https://app.kit.com/**', r => {
+      sent.push(r.request());
+      return r.fulfill({json: answer, headers: {'access-control-allow-origin': '*'}});
+    });
+    const box = page.locator('#remind-email'), go = page.locator('.reminder .btn');
+    await page.locator('.hero-actions .btn-brass').click();
+    await go.scrollIntoViewIfNeeded();
+    await box.fill('not an address');
+    await go.click();
+    assert.equal(sent.length, 0, 'a bad address is not sent');
+    await box.fill('visitor@example.com');
+    await go.click();
+    await page.locator('.reminder-error').waitFor();
+    answer = {status: 'success'};
+    await go.click();
+    await page.locator('.reminder-done').waitFor();
+    assert.equal(sent.length, 2);
+    assert.match(sent[1].url(), /\/forms\/\d+\/subscriptions$/);
+    assert.ok(sent[1].postData().includes('visitor@example.com'));
+    await page.unroute('https://app.kit.com/**');
   });
 
   await check('Hands: all 24 names come out of the dice, best name wins', async () => {

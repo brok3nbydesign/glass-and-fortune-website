@@ -149,3 +149,16 @@ export const FINAL_CTA = {
   title: 'The table is waiting.',
   text: 'Glass & Fortune is coming to Steam. Morrow says he will leave a candle in the window.',
 };
+
+/* The email sign-up in the last section (shown once KIT_FORM_ID is set). */
+export const REMINDER = {
+  link: 'Get the Steam reminder',
+  label: 'Leave your email and get a note when the Steam page opens.',
+  button: 'Remind me',
+  sending: 'Sending…',
+  doneTitle: 'One more step.',
+  done: 'Open the email that was just sent to you and confirm your address. Look in the spam folder if it isn’t there.',
+  error: 'That address didn’t go through. Check the spelling and try again.',
+  privacyTitle: 'How your email is used',
+  privacy: 'Your address is used to send you one email when the Glass & Fortune page opens on Steam, after a first one to confirm it’s really you. It is never sold.',
+};

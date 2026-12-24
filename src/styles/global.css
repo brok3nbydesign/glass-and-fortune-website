@@ -499,6 +499,22 @@ body.die-held { cursor: grabbing; user-select: none; }
 .farewell-copy img { width: min(360px, 74vw); margin: 0 auto 22px; }
 .farewell-copy h2 { font-size: clamp(30px, 3.6vw, 46px); margin-bottom: 12px; }
 .farewell-copy p { max-width: 420px; margin: 0 auto 28px; font-size: 19px; color: var(--bone-dim); }
+.reminder { max-width: 470px; margin: 0 auto; scroll-margin-top: calc(var(--header-h) + 150px); }
+.reminder label { display: block; text-wrap: balance; margin-bottom: 12px; font-size: 19px; }
+.reminder-row { display: flex; gap: 10px; }
+.reminder input {
+  flex: 1; min-width: 0; min-height: 50px; padding: 10px 16px; border: 1px solid #a8713f; border-radius: 10px;
+  background: #070d1ee6; color: var(--bone); font: inherit;
+}
+.reminder input::placeholder { color: var(--bone-faint); opacity: 1; }
+.reminder input[aria-invalid="true"] { border-color: #ff9c86; }
+.reminder .btn[aria-disabled="true"] { opacity: .6; cursor: default; }
+.reminder .reminder-error { margin: 10px 0 0; max-width: none; color: #ffb4a2; font-size: 16px; }
+.reminder .reminder-done { margin: 0; max-width: none; padding: 18px 20px; border: 1px solid #a8713f; border-radius: 10px; background: #070d1ee6; color: var(--bone); }
+.reminder-privacy { margin-top: 14px; font-size: 16px; color: var(--bone-dim); }
+.reminder-privacy summary { display: inline-block; padding: 8px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.reminder .reminder-privacy p { margin: 6px 0 0; max-width: none; font-size: 16px; text-align: left; }
+@media (max-width: 480px) { .reminder-row { flex-direction: column; } .reminder .btn { width: 100%; } }
 .farewell-tally { width: 100%; max-width: 210px; margin-bottom: 26px; filter: drop-shadow(0 14px 18px #000b); }
 .farewell-morrow { width: 116%; max-width: none; }
 @media (max-width: 900px) {

@@ -1,6 +1,8 @@
+import {STEAM_URL, KIT_FORM_ID} from '../config.js';
 import {FINAL_CTA} from '../data/content.js';
 import {assetUrl} from '../assetUrl.js';
 import Picture from './Picture.jsx';
+import Reminder from './Reminder.jsx';
 import WishlistButton from './WishlistButton.jsx';
 
 export default function SteamCTA() {
@@ -12,7 +14,7 @@ export default function SteamCTA() {
           <img src={assetUrl('images/logo-520.webp')} alt="Glass & Fortune" width="520" height="234" loading="lazy" />
           <h2 id="final-title">{FINAL_CTA.title}</h2>
           <p>{FINAL_CTA.text}</p>
-          <WishlistButton size="btn-large" />
+          {KIT_FORM_ID && !STEAM_URL ? <Reminder /> : <WishlistButton size="btn-large" />}
         </div>
         <Picture className="farewell-morrow" id="morrow-bow" widths={[420, 820]} sizes="(max-width: 900px) 56vw, 400px" alt="Morrow tipping his hat goodbye" width="820" height="1262" />
       </div>

@@ -6,9 +6,10 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 
 **Done**
 - The trailer is live on the page, with the owner's yes: "See the glass in motion", above the gallery. The opening's second button is now "Watch the trailer". The video is Unlisted on YouTube and allowed on other sites.
+- Email reminder built and switched off: "Remind me" at the bottom of the page, with a short privacy note. The Steam buttons then read "Get the Steam reminder" and lead to it. It goes away once `STEAM_URL` is set. Only tried against a stand-in for Kit so far.
 
 **Next**
-- Owner picks how visitors can ask for a reminder when the game is on Steam (sign-up service or YouTube link).
+- Owner makes a free Kit form and gives its number (`KIT_FORM_ID` in `src/config.js`). Then send one real sign-up through it, check the confirmation email arrives, and put it live with the owner's yes.
 - Set the video to Public once the Steam page is live.
 
 **Decisions**
