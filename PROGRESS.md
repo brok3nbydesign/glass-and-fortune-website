@@ -5,10 +5,11 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 ## 24 Dec 2026
 
 **Done**
-- Trailer section ready on the branch `claude/vigilant-albattani-mfcphy`, with the owner's YouTube video (`TRAILER_YOUTUBE_ID`). The opening's second button becomes "Watch the trailer". **Not live**: the video is still private, so visitors could not play it.
+- The trailer is live on the page, with the owner's yes: "See the glass in motion", above the gallery. The opening's second button is now "Watch the trailer". The video is Unlisted on YouTube and allowed on other sites.
 
 **Next**
-- Owner sets the video to Public or Unlisted (with embedding allowed) and says go; then check it plays and publish.
+- Owner picks how visitors can ask for a reminder when the game is on Steam (sign-up service or YouTube link).
+- Set the video to Public once the Steam page is live.
 
 **Decisions**
 - The play button sits on the parlour painting, because the table screenshot is already the first gallery picture.
