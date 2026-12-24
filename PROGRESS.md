@@ -6,12 +6,11 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 
 **Done**
 - The trailer is live on the page, with the owner's yes: "See the glass in motion", above the gallery. The opening's second button is now "Watch the trailer". The video is Unlisted on YouTube and allowed on other sites.
-- Email reminder live, with the owner's yes (Kit form 10378823): "Remind me" at the bottom of the page, with a short privacy note. The Steam buttons then read "Get the Steam reminder" and lead to it. It goes away once `STEAM_URL` is set. People are promised two emails, no more: Steam page open and launch day (owner's choice). The owner tried the form on Kit's own page and the confirmation email arrived.
+- Email reminder live, with the owner's yes (Kit form 10378823): "Remind me" at the bottom of the page, with a short privacy note. The Steam buttons then read "Get the Steam reminder" and lead to it. It goes away once `STEAM_URL` is set. People are promised two emails, no more: Steam page open and launch day (owner's choice). The owner tried the form on Kit's own page and the confirmation email arrived. A sign-up on the live site with a new address also got its email, after a wait.
 
 **Next**
 - Owner saves the two approved reminder emails in Kit as drafts (kept with the studio notes; not recorded).
 - Morrow's words for Kit's confirmation email are written; the owner hasn't found where Kit edits it, so it uses Kit's standard text.
-- Email reminder: owner signs up once on the live site as a last check.
 - Set the video to Public once the Steam page is live.
 
 **Decisions**
