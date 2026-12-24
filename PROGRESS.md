@@ -6,7 +6,7 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 
 **Done**
 - The trailer is live on the page, with the owner's yes: "See the glass in motion", above the gallery. The opening's second button is now "Watch the trailer". The video is Unlisted on YouTube and allowed on other sites.
-- Email reminder built and switched off: "Remind me" at the bottom of the page, with a short privacy note. The Steam buttons then read "Get the Steam reminder" and lead to it. It goes away once `STEAM_URL` is set. Only tried against a stand-in for Kit so far.
+- Email reminder built and switched off: "Remind me" at the bottom of the page, with a short privacy note. The Steam buttons then read "Get the Steam reminder" and lead to it. It goes away once `STEAM_URL` is set. People are promised two emails, no more: Steam page open and launch day (owner's choice). Only tried against a stand-in for Kit so far.
 
 **Next**
 - Owner makes a free Kit form and gives its number (`KIT_FORM_ID` in `src/config.js`). Then send one real sign-up through it, check the confirmation email arrives, and put it live with the owner's yes.

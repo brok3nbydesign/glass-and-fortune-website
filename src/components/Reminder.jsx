@@ -53,9 +53,9 @@ export default function Reminder() {
       <details className="reminder-privacy">
         <summary>{REMINDER.privacyTitle}</summary>
         <p>
-          {REMINDER.privacy} The list is kept in the United States by Kit, the email service that sends it
+          {REMINDER.privacy} The list is kept in the United States by Kit, the email service that sends them
           (<a href="https://kit.com/privacy" target="_blank" rel="noopener">Kit’s privacy policy</a>).
-          To be taken off, use the unsubscribe link in the email or write
+          To be taken off, use the unsubscribe link in either email or write
           to <a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>.
         </p>
       </details>

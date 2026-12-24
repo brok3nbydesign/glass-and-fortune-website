@@ -153,12 +153,12 @@ export const FINAL_CTA = {
 /* The email sign-up in the last section (shown once KIT_FORM_ID is set). */
 export const REMINDER = {
   link: 'Get the Steam reminder',
-  label: 'Leave your email and get a note when the Steam page opens.',
+  label: 'Leave your email and get a note when the Steam page opens, and another on launch day.',
   button: 'Remind me',
   sending: 'Sending…',
   doneTitle: 'One more step.',
   done: 'Open the email that was just sent to you and confirm your address. Look in the spam folder if it isn’t there.',
   error: 'That address didn’t go through. Check the spelling and try again.',
   privacyTitle: 'How your email is used',
-  privacy: 'Your address is used to send you one email when the Glass & Fortune page opens on Steam, after a first one to confirm it’s really you. It is never sold.',
+  privacy: 'Your address is used to send you two emails: one when the Glass & Fortune page opens on Steam and one on launch day. Before those, you get one to confirm it’s really you. It is never sold.',
 };
