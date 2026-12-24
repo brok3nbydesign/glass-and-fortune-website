@@ -411,12 +411,18 @@ export const FACE_TABLE = [
   [4, [-1, 0, 0]], [5, [0, 0, 1]], [6, [0, -1, 0]],
 ].map(([value, n]) => ({value, normal: new THREE.Vector3(...n)}));
 
+/* The height over the middle of the mat that the camera is aimed at. */
+export const LOOK_AT_Y = 0.55;
+
 /* The surface a held die is carried along, for a pointer ray. Over the mat
    it is a level plane at carrying height; past the back of the mat it turns
    straight up (pointing higher up the screen lifts the die rather than
    carrying it away behind the table, so it can be held high and dropped);
-   past the front it turns straight down, in front of the mat. Continuous at
-   both folds, so the die never jumps. `lift` is the grabbed point's height
+   past the front it turns down the screen, square to the camera, so the die
+   stays the same distance from the viewer however far below the mat the
+   pointer goes. (A wall straight down does not work there: a low pointer
+   looks almost along it, and the die shot off hundreds of units.)
+   Continuous at both folds, so the die never jumps. `lift` is the grabbed point's height
    above the die's centre, so it is the centre that rides at holdY. */
 export function carryPoint(origin, dir, bounds, lift, out) {
   const H = HAND.holdY + lift;
@@ -427,8 +433,13 @@ export function carryPoint(origin, dir, bounds, lift, out) {
     if (out.z >= zBack && out.z <= zFront) return out;
   }
   /* back wall if the level-plane hit lies behind it (or the ray points up) */
-  const zw = (t <= 0 || out.z < zBack) ? zBack : zFront;
-  t = Math.abs(dir.z) > 1e-6 ? (zw - origin.z) / dir.z : 0;
+  if (t > 0 && out.z > zFront) {
+    /* the camera always looks at (0, LOOK_AT_Y, 0), so its position gives its aim */
+    const fy = LOOK_AT_Y - origin.y, fz = -origin.z;
+    t = (fy * (H - origin.y) + fz * (zFront - origin.z)) / (fy * dir.y + fz * dir.z);
+    return out.copy(dir).multiplyScalar(t).add(origin);
+  }
+  t = Math.abs(dir.z) > 1e-6 ? (zBack - origin.z) / dir.z : 0;
   if (t <= 0) return out.copy(origin).addScaledVector(dir, 10);
   out.copy(dir).multiplyScalar(t).add(origin);
   out.y = Math.min(out.y, 9);

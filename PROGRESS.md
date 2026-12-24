@@ -2,6 +2,20 @@
 
 Newest first. One entry per work session: Done / Next / Decisions / Problems.
 
+## 24 Dec 2026
+
+**Done**
+- Trailer section ready on the branch `claude/vigilant-albattani-mfcphy`, with the owner's YouTube video (`TRAILER_YOUTUBE_ID`). The opening's second button becomes "Watch the trailer". **Not live**: the video is still private, so visitors could not play it.
+
+**Next**
+- Owner sets the video to Public or Unlisted (with embedding allowed) and says go; then check it plays and publish.
+
+**Decisions**
+- The play button sits on the parlour painting, because the table screenshot is already the first gallery picture.
+
+**Problems**
+- Found and fixed on the branch (the live site still has it): with the tray near the top of the screen, carrying the die far below it made the die shrink, shake and leave the pointer. It now follows at every height. This was the on-and-off "die stays under the pointer" check failure; it was a real fault, not a busy machine.
+
 ## 23 Dec 2026
 
 **Done**
@@ -22,7 +36,7 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 - Companions are shown by portrait only, with no word on what they do.
 
 **Problems**
-- The "die stays under the pointer" check can fail when the machine is busy (it did once with every check running at once) and passes when run alone. The die itself is fine. Two other checks did not allow for a slow machine or for the die sitting lower on the page; both fixed in the check, not the site.
+- The "die stays under the pointer" check fails now and then. (Explained and fixed 24 Dec.) Two other checks did not allow for a slow machine or for the die sitting lower on the page; both fixed in the check, not the site.
 
 ## 15 Dec 2026
 

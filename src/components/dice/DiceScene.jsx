@@ -21,7 +21,7 @@ import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {assetUrl} from '../../assetUrl.js';
 import {
-  createDieSim, boundsFor, tableParts, carryPoint, topFace, mulberry32,
+  createDieSim, boundsFor, tableParts, carryPoint, LOOK_AT_Y, topFace, mulberry32,
   FACE_TABLE, DIE, RAIL,
 } from './diePhysics.js';
 
@@ -747,7 +747,7 @@ function CameraRig({bounds, frameRef}) {
       fitCam.aspect = fw / fh;
       for (let d = 7.5; d < 40; d += 0.1) {
         fitCam.position.set(0, Math.sin(ELEVATION) * d, Math.cos(ELEVATION) * d);
-        fitCam.lookAt(0, 0.55, 0);
+        fitCam.lookAt(0, LOOK_AT_Y, 0);
         fitCam.updateProjectionMatrix();
         fitCam.updateMatrixWorld();
         if (points.every(v => { p.copy(v).project(fitCam); return Math.abs(p.x) < 0.94 && Math.abs(p.y) < 0.94; })) break;

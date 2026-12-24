@@ -15,8 +15,8 @@ export const SITE = {
 export const STEAM_URL = '';
 
 /* The YouTube video ID of the trailer: the part after "v=" in
-   https://www.youtube.com/watch?v=XXXXXXXXXXX. Empty shows the poster only. */
-export const TRAILER_YOUTUBE_ID = '';
+   https://www.youtube.com/watch?v=XXXXXXXXXXX. Empty leaves the trailer section out of the page. */
+export const TRAILER_YOUTUBE_ID = 'ODpmJAbZwdY';
 
 /* Shown as "Coming Soon" until a release date is confirmed. */
 export const RELEASE_LABEL = 'Coming Soon';

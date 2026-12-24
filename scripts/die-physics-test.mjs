@@ -448,6 +448,47 @@ if (!ONLY || 'carry'.includes(ONLY)) {
   if (row.bad.length) failures.push(row);
 }
 
+/* ---------- carried far below the mat ----------
+   With the mat high on the screen, a visitor can point a long way below it.
+   The die must stay close by and follow, however low the pointer goes. */
+if (!ONLY || 'carry'.includes(ONLY)) {
+  const cam = new THREE.PerspectiveCamera(30, 1.6, 0.5, 100);
+  cam.position.set(0, Math.sin(0.9076) * 12, Math.cos(0.9076) * 12);
+  cam.lookAt(0, 0.55, 0);
+  cam.updateMatrixWorld();
+  const ray = new THREE.Raycaster(), out = new THREE.Vector3(), last = new THREE.Vector3(), mid = new THREE.Vector3(0, 0.55, 0);
+  let far = 0, step = 0, off = 0;
+  for (let y = 0; y >= -5; y -= 0.002) {
+    ray.setFromCamera(new THREE.Vector2(-0.6, y), cam);
+    carryPoint(ray.ray.origin, ray.ray.direction, BOUNDS.mid, 0.45, out);
+    if (y < 0) step = Math.max(step, out.distanceTo(last));
+    far = Math.max(far, out.distanceTo(mid));
+    last.copy(out);
+  }
+  for (const end of [-1.5, -2.5, -3.5, -5]) {
+    const s = fresh(BOUNDS.mid);
+    s.grab(new THREE.Vector3(0.4, 0.95, 0.3));
+    for (let f = 0; f < 150; f++) {
+      ray.setFromCamera(new THREE.Vector2(-0.6, end * Math.min(1, f / 24)), cam);
+      s.setTarget(carryPoint(ray.ray.origin, ray.ray.direction, BOUNDS.mid, 0.45, out));
+      s.advance(1 / 60);
+      if (f < 90) continue;
+      const t = s.body.translation(), r = s.body.rotation();
+      const p = s.hand.local.clone().applyQuaternion(new THREE.Quaternion(r.x, r.y, r.z, r.w)).add(new THREE.Vector3(t.x, t.y, t.z));
+      off = Math.max(off, p.distanceTo(out));
+    }
+    s.dispose();
+  }
+  const bad = [];
+  if (far > 25) bad.push(`carried ${far.toFixed(0)} away`);
+  if (step > 0.2) bad.push(`jump of ${step.toFixed(2)}`);
+  if (off > 0.1) bad.push(`${off.toFixed(2)} from the pointer`);
+  const row = {group: 'carry', name: 'carried far below the mat', worst: off, bad};
+  results.push(row);
+  console.log(`${bad.length ? 'FAIL' : 'ok  '} carried far below the mat: at most ${far.toFixed(1)} from the mat, largest step ${step.toFixed(3)}, ${off.toFixed(3)} from the pointer`);
+  if (bad.length) failures.push(row);
+}
+
 /* ---------- fairness ----------
    Nothing chooses the face, so over many Roll-button throws every face must
    come up about as often (chi-squared, 5 degrees of freedom; 20.5 is the
