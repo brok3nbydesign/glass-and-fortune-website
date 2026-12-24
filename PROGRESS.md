@@ -9,6 +9,7 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 - Email reminder built and switched off: "Remind me" at the bottom of the page, with a short privacy note. The Steam buttons then read "Get the Steam reminder" and lead to it. It goes away once `STEAM_URL` is set. People are promised two emails, no more: Steam page open and launch day (owner's choice). Only tried against a stand-in for Kit so far.
 
 **Next**
+- Owner reads the two reminder emails (written in Morrow's voice, kept with the studio notes; not recorded).
 - Owner makes a free Kit form and gives its number (`KIT_FORM_ID` in `src/config.js`). Then send one real sign-up through it, check the confirmation email arrives, and put it live with the owner's yes.
 - Set the video to Public once the Steam page is live.
 
