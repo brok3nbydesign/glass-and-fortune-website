@@ -1,4 +1,6 @@
+import {useEffect} from 'react';
 import {TRAILER_YOUTUBE_ID} from './config.js';
+import {openAtLink} from './open-at-link.js';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import GameOverview from './components/GameOverview.jsx';
@@ -13,6 +15,7 @@ import SteamCTA from './components/SteamCTA.jsx';
 import Footer from './components/Footer.jsx';
 
 export default function App() {
+  useEffect(openAtLink, []);
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
