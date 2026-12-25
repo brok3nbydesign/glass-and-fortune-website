@@ -5,10 +5,10 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 ## 25 Dec 2026
 
 **Done**
-- Sound effects for the whole page, built from the die's own glass sound (`src/sound.js`): buttons and links, the playable hand, the card pack, the pictures and a successful sign-up. A speaker button in the header; it and the one by the die switch off everything together. On the branch, not live yet.
+- Sound effects for the whole page, built from the die's own glass sound (`src/sound.js`): buttons and links, the playable hand, the card pack, the pictures and a successful sign-up. A speaker button in the header; it and the one by the die switch off everything together. Live the same day, with the owner's yes.
 
 **Next**
-- Owner listens to the sounds and says yes; then put it live.
+- Owner listens on the live site and on a real phone, and says if any sound should change.
 
 **Decisions**
 - Made in the browser rather than recorded: free, no files, and it matches the die. Nothing sounds on hover or scroll.
