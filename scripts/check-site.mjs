@@ -549,6 +549,27 @@ try {
     await m.ctx.close();
   }
 
+  if (want('link')) {
+    await check('A shared link to a section opens at that section, on desktop and phone', async () => {
+      for (const [viewport, opts] of [[{width: 1440, height: 900}, {}], [{width: 375, height: 812}, {touch: true}]]) {
+        const l = await open(viewport, opts);
+        for (const id of ['remind', 'gallery']) {
+          await l.page.goto('about:blank');
+          await l.page.goto(url + '#' + id, {waitUntil: 'load'});
+          await l.page.waitForTimeout(1500);
+          const box = await l.page.locator('#' + id).evaluate(el => ({top: el.getBoundingClientRect().top, view: innerHeight, scrolled: scrollY}));
+          assert.ok(box.scrolled > 500 && box.top >= 0 && box.top < box.view * .7, `#${id} at ${viewport.width}: ${JSON.stringify(box)}`);
+        }
+        await l.page.goto('about:blank');
+        await l.page.goto(url + '#no-such-place', {waitUntil: 'load'});
+        await l.page.waitForTimeout(400);
+        assert.equal(await l.page.evaluate(() => scrollY), 0, 'an unknown link opens at the top');
+        assert.deepEqual(l.errors, []);
+        await l.ctx.close();
+      }
+    });
+  }
+
   if (want('fallback')) {
     const f = await open({width: 1280, height: 800}, {noWebgl: true});
     await check('Without WebGL the hero shows a still and the site still works', async () => {

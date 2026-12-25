@@ -6,6 +6,7 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 
 **Done**
 - Sound effects for the whole page, built from the die's own glass sound (`src/sound.js`): buttons and links, the playable hand, the card pack, the pictures and a successful sign-up. A speaker button in the header; it and the one by the die switch off everything together. Live the same day, with the owner's yes.
+- Links to a section, such as glassandfortune.com/#remind, now open at that section instead of the top of the page (`src/open-at-link.js`). The studio site's "Get the Steam reminder" button uses one. New check added; all 28 pass.
 
 **Next**
 - Owner listens on the live site and on a real phone, and says if any sound should change.
