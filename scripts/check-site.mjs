@@ -495,6 +495,24 @@ try {
   await ctx.close();
   }
 
+  if (want('phone')) await check('The playable hand fits phones of every width, before, during and after a cast', async () => {
+    for (const w of [320, 344, 360, 390]) {
+      const m = await open({width: w, height: 740}, {touch: true});
+      const fits = async when => {
+        assert.equal(await noOverflow(m.page), true, `${w} wide, ${when}: no sideways scroll`);
+        const card = await m.page.locator('.bend-result').boundingBox(), b = await m.page.locator('.bend-result .btn').boundingBox();
+        assert.ok(b.x >= card.x && b.x + b.width <= card.x + card.width, `${w} wide, ${when}: the button stays in its box`);
+      };
+      await fits('before');
+      await bring(m.page, '.bend-result .btn');
+      await m.page.locator('.bend-result .btn').click();
+      await fits('during');
+      await m.page.waitForTimeout(800);
+      await fits('after');
+      await m.ctx.close();
+    }
+  });
+
   for (const [w, h] of !want('phone') ? [] : [[390, 844], [360, 740], [768, 1024]]) {
     const m = await open({width: w, height: h}, {touch: true});
     await m.page.locator('.dice-stage.is-ready').waitFor({timeout: 60000});

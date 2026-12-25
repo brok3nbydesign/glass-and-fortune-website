@@ -270,6 +270,7 @@ body.die-held { cursor: grabbing; user-select: none; }
 
 /* ---------- bend a roll ---------- */
 .bend { padding-top: clamp(40px, 5vw, 72px); }
+.bend { overflow-x: clip; } /* the hand's name grows past the edge for a moment when it is cast */
 .bend-head { text-align: center; max-width: 640px; margin: 0 auto clamp(26px, 3.4vw, 44px); }
 .bend-head h2 { margin-bottom: 14px; }
 .bend-head p { margin: 0; font-size: 20px; color: #e4d6bf; text-shadow: 0 1px 3px #000; }
@@ -342,6 +343,10 @@ body.die-held { cursor: grabbing; user-select: none; }
   .bend-dice { margin: 0 -8px; }
   .glass-die-name { font-size: 11px; white-space: normal; }
   .glass-die-name b { display: block; font-size: 17px; line-height: 1.1; }
+}
+/* too narrow for the Favour lights and the button side by side */
+@media (max-width: 350px) {
+  .bend-favour, .bend-result .btn { grid-column: 1 / -1; }
 }
 
 /* ---------- the table ---------- */

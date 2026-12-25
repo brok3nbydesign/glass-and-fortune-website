@@ -20,7 +20,7 @@ Brain card: plugins/brok3n-projects/skills/brok3n-projects/references/glass-and-
 - Unlike the game, phone layouts matter here: visitors arrive on phones.
 - Everything I'm likely to change is in `src/config.js` (Steam URL, trailer ID, domain, release label, socials). The words are in `src/data/content.js`.
 - Run it: `npm run dev` → http://localhost:5173. Build and look at the real thing: `npm run build` then `npm run preview` → http://localhost:4173.
-- Checks: `npm test` (27 Playwright checks; build first) and `npm run test:physics`. `TEST_GPU=1 npm test` if Chrome's software graphics break.
+- Checks: `npm test` (28 Playwright checks; build first) and `npm run test:physics`. `TEST_GPU=1 npm test` if Chrome's software graphics break.
 - New website pictures: put the art in `raw-captures/web-art/`, then `npm run art` (file names are in `scripts/prepare-web-art.mjs`). Not `npm run images`: it brings the old pictures back.
 - If the dice look changes in the game, also run `npm run dice`.
 - The full guide to running, publishing and the domain is `WEBSITE_README.md`.

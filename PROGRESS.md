@@ -14,7 +14,7 @@ Newest first. One entry per work session: Done / Next / Decisions / Problems.
 - Made in the browser rather than recorded: free, no files, and it matches the die. Nothing sounds on hover or scroll.
 
 **Problems**
-- On very narrow phones (320 wide) the playable hand's result box runs 18 pixels off the side. It was there before this work. Not fixed.
+- Fixed, on the branch, not live yet: on very narrow phones (under 350 wide) the playable hand's button ran off the side; it now sits on its own row. On ordinary phones the page could also slide sideways for a moment after a cast; it no longer does. New check at four phone widths.
 
 ## 24 Dec 2026
 
