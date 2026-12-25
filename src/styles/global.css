@@ -139,10 +139,13 @@ a.btn-brass:active, .btn-bronze:active, .btn-dark:active { transform: translateY
 .site-nav a:not(.btn):hover { color: var(--bone); }
 .site-nav a:not(.btn):hover::after { transform: scaleX(1); }
 .nav-toggle { display: none; }
+.site-nav { margin-left: auto; }
+.header-sound { order: 1; flex: none; }
 
 @media (max-width: 860px) {
   .header-logo img { opacity: 1; transform: none; width: 112px; }
   .site-header { background: #0c0807d9; backdrop-filter: blur(8px); border-bottom-color: #5b493444; }
+  .header-sound { order: 0; margin-left: auto; border-color: transparent; background: none; }
   .nav-toggle {
     display: inline-grid; place-items: center; width: 44px; height: 44px; margin-right: -8px;
     background: none; border: 0; cursor: pointer; color: var(--bone);

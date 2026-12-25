@@ -1,5 +1,6 @@
 /* The real table, with notes that light up the part they talk about. */
 import {useState} from 'react';
+import {play} from '../sound.js';
 import {PAYOFF, TABLE_NOTES} from '../data/content.js';
 import Picture from './Picture.jsx';
 
@@ -24,7 +25,7 @@ export default function TableTour() {
           <ul>
             {TABLE_NOTES.map((n, i) => (
               <li key={n.title}>
-                <button type="button" aria-pressed={on === i} onClick={() => setOn(on === i ? -1 : i)}>
+                <button type="button" aria-pressed={on === i} data-sound="none" onClick={() => { play(on === i ? 'drop' : 'pick', i); setOn(on === i ? -1 : i); }}>
                   <b>{n.title}</b><span>{n.text}</span>
                 </button>
               </li>

@@ -1,4 +1,5 @@
 import {useRef, useState} from 'react';
+import {play} from '../sound.js';
 import {KIT_FORM_ID, STUDIO} from '../config.js';
 import {REMINDER} from '../data/content.js';
 
@@ -24,7 +25,10 @@ export default function Reminder() {
       form.current.submit();
       return;
     }
-    if (answer.status === 'success') setState('done');
+    if (answer.status === 'success') {
+      setState('done');
+      play('done');
+    }
     else if (answer.status === 'quarantined' && /^https:\/\/([\w-]+\.)*kit\.com\//.test(answer.url || '')) window.location.assign(answer.url);
     else setState('invalid');
   }

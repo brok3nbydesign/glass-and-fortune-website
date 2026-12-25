@@ -1,6 +1,7 @@
 /* A sealed pack from the game. Open it and the cards deal themselves out;
    pick one to bring it forward. */
 import {useRef, useState} from 'react';
+import {play} from '../sound.js';
 import {CARDS} from '../data/content.js';
 import {assetUrl} from '../assetUrl.js';
 import Picture from './Picture.jsx';
@@ -10,6 +11,7 @@ export default function Cards() {
   const [front, setFront] = useState(-1);
   const cards = useRef();
   const breakSeal = () => {
+    play('seal');
     setOpen(true);
     /* the button that was pressed is gone now, so move on to the cards */
     requestAnimationFrame(() => cards.current?.querySelector('button')?.focus({preventScroll: true}));
@@ -27,13 +29,13 @@ export default function Cards() {
           <ul className="dealt" ref={cards} aria-label="Cards in this pack">
             {CARDS.list.map((c, i) => (
               <li key={c.id} style={{'--n': i - 2.5, '--col': i % 3 - 1, '--row': Math.floor(i / 3)}} className={front === i ? 'is-front' : ''}>
-                <button type="button" tabIndex={open ? 0 : -1} aria-hidden={!open} aria-pressed={front === i} aria-label={`${c.name}, a ${c.kind}`} onClick={() => setFront(front === i ? -1 : i)}>
+                <button type="button" tabIndex={open ? 0 : -1} aria-hidden={!open} aria-pressed={front === i} aria-label={`${c.name}, a ${c.kind}`} data-sound="none" onClick={() => { play(front === i ? 'flick' : 'card', i); setFront(front === i ? -1 : i); }}>
                   <Picture id={`card-${c.id}`} widths={[280, 560]} sizes="(max-width: 700px) 38vw, 240px" alt="" width="560" height="840" />
                 </button>
               </li>
             ))}
           </ul>
-          <button type="button" className="pack" onClick={breakSeal} disabled={open} aria-label={CARDS.button}>
+          <button type="button" className="pack" data-sound="none" onClick={breakSeal} disabled={open} aria-label={CARDS.button}>
             <img src={assetUrl('images/pack-330.webp')} alt="" width="330" height="444" loading="lazy" />
             <span className="btn btn-bronze" aria-hidden="true">{CARDS.button}</span>
           </button>

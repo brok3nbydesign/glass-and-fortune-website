@@ -449,6 +449,35 @@ try {
     assert.equal(misses.length, 0, 'missing files: ' + misses.join(', '));
   });
 
+  await check('Buttons, the playable hand, the pack and the pictures each have their sound, under one speaker button', async () => {
+    const {page: p, ctx: c} = await open({width: 1280, height: 860});
+    const heard = () => p.evaluate(() => __siteSound());
+    const press = async (sel, n = 0) => { await bring(p, sel); await p.locator(sel).nth(n).click(); };
+    assert.equal((await heard()).state, 'none', 'silent until something is pressed');
+    await press('.glass-die', 3);
+    for (const a of ['turn', 'tint', 'recast']) await press(`.plate-${a}`);
+    await press('.bend-result .btn');
+    await press('.bend-result .btn');
+    await press('.pack');
+    await p.waitForTimeout(1300);
+    await press('.dealt button', 2);
+    await press('.gallery-item');
+    await p.locator('.lightbox-close').click();
+    const s = await heard();
+    for (const n of ['pick', 'turn', 'tint', 'recast', 'cast', 'deal', 'seal', 'card', 'flick', 'tap']) assert.equal(s[n], 1, `${n} sounds once (${s[n]})`);
+    assert.equal(s.state, 'running');
+    await p.locator('.header-sound').click();
+    const quiet = await heard();
+    assert.equal(quiet.muted, true);
+    await press('.glass-die', 1);
+    await press('.gallery-item');
+    assert.deepEqual(await heard(), quiet, 'muted, nothing sounds');
+    await p.reload();
+    await p.waitForFunction(() => window.__siteSound);
+    assert.equal((await heard()).muted, true, 'and the choice is remembered');
+    await c.close();
+  });
+
   await check('Rendering stops while the die is off screen', async () => {
     await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(800);

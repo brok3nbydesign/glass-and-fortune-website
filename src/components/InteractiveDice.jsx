@@ -4,6 +4,8 @@
 import {Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {RESULT_LINES, HERO, MORROW_SITE} from '../data/content.js';
 import {assetUrl} from '../assetUrl.js';
+import {audioContext, isMuted, onMuted} from '../sound.js';
+import SoundButton from './SoundButton.jsx';
 import {createDiceAudio} from './dice/glassImpactSound.js';
 import {createMorrowVoice} from './dice/morrowVoice.js';
 
@@ -24,10 +26,6 @@ class SceneBoundary extends Component {
   static getDerivedStateFromError() { return {failed: true}; }
   componentDidCatch(err) { console.warn('Glass die unavailable:', err); }
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
-}
-
-function readMuted() {
-  try { return localStorage.getItem('gf-site-muted') === '1'; } catch { return false; }
 }
 
 function usePrefersReducedMotion() {
@@ -62,7 +60,6 @@ export default function InteractiveDice() {
   /* eslint-disable-next-line no-unused-vars */
   const [result, setResult] = useState(null);
   const [visible, setVisible] = useState(true);
-  const [muted, setMuted] = useState(readMuted);
   const reducedMotion = usePrefersReducedMotion();
   const box = useRef();
   const frame = useRef();
@@ -89,11 +86,15 @@ export default function InteractiveDice() {
   useEffect(() => { setVisible(!hidden && (onScreen || inHand)); }, [hidden, onScreen, inHand]);
 
   useEffect(() => () => audio.current?.dispose(), []);
+  useEffect(() => onMuted(() => {
+    audio.current?.setMuted(isMuted());
+    voice.current?.setMuted(isMuted());
+  }), []);
 
   /* Morrow. Nothing of his is fetched or played until the visitor has
      touched the page once — browsers refuse it before that anyway. */
   useEffect(() => {
-    const v = createMorrowVoice({muted: readMuted()});
+    const v = createMorrowVoice({muted: isMuted()});
     v.onCaption(setSaying);
     voice.current = v;
     /* In the capture phase, and registered before the scene loads, so the
@@ -113,7 +114,7 @@ export default function InteractiveDice() {
   const api = useMemo(() => ({
     roll: null,
     unlockSound() {
-      if (!audio.current) audio.current = createDiceAudio({muted: readMuted(), volume: 0.6});
+      if (!audio.current) audio.current = createDiceAudio({context: audioContext(), muted: isMuted(), volume: 0.6});
       audio.current.unlock();
     },
   }), []);
@@ -162,15 +163,6 @@ export default function InteractiveDice() {
     return () => clearTimeout(t);
   }, [ready, onScreen, result, phase]);
   const onReady = useCallback(() => setReady(true), []);
-
-  const toggleMute = () => {
-    const next = !muted;
-    setMuted(next);
-    try { localStorage.setItem('gf-site-muted', next ? '1' : '0'); } catch { /* private mode */ }
-    audio.current?.setMuted(next);
-    voice.current?.setMuted(next);
-    if (!next) api.unlockSound();
-  };
 
   const still = (
     <div className="dice-still">
@@ -227,18 +219,13 @@ export default function InteractiveDice() {
             <button
               type="button"
               className="btn btn-ghost btn-small"
+              data-sound="none"
               onClick={() => (lost ? api.fetch?.() : api.roll?.())}
               disabled={!ready || phase === 'held' || phase === 'held-off'}
             >
               {lost ? 'Fetch the die' : 'Roll the die'}
             </button>
-            <button type="button" className="btn-icon" onClick={toggleMute} aria-pressed={!muted} aria-label={muted ? 'Turn dice sound on' : 'Turn dice sound off'} title={muted ? 'Sound off' : 'Sound on'}>
-              {muted ? (
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" /><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" /></svg>
-              ) : (
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" /><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round" /></svg>
-              )}
-            </button>
+            <SoundButton />
           </div>
         )}
       </div>

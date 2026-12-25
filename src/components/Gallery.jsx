@@ -65,10 +65,10 @@ function Lightbox({index, onClose, onStep}) {
           <span className="lightbox-count">{index + 1} / {GALLERY.length}</span> {item.caption}
         </figcaption>
       </figure>
-      <button type="button" className="lightbox-btn lightbox-prev" onClick={() => onStep(-1)} aria-label="Previous screenshot">
+      <button type="button" className="lightbox-btn lightbox-prev" data-sound="flick" onClick={() => onStep(-1)} aria-label="Previous screenshot">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" /></svg>
       </button>
-      <button type="button" className="lightbox-btn lightbox-next" onClick={() => onStep(1)} aria-label="Next screenshot">
+      <button type="button" className="lightbox-btn lightbox-next" data-sound="flick" onClick={() => onStep(1)} aria-label="Next screenshot">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" /></svg>
       </button>
       <button type="button" className="lightbox-btn lightbox-close" onClick={onClose} aria-label="Close" ref={closeBtn}>
@@ -93,7 +93,7 @@ export default function Gallery() {
         <ul className="gallery-grid">
           {GALLERY.map((g, i) => (
             <li key={g.id} className={i === 0 ? 'is-wide' : undefined}>
-              <button type="button" className="gallery-item" onClick={() => setOpen(i)} aria-label={`View larger: ${g.caption}`}>
+              <button type="button" className="gallery-item" data-sound="flick" onClick={() => setOpen(i)} aria-label={`View larger: ${g.caption}`}>
                 <Picture id={g.id} widths={[640, 1280]} sizes={i === 0 ? '(max-width: 700px) 92vw, 760px' : '(max-width: 700px) 92vw, 380px'} alt={g.alt} width="1280" height="720" />
                 <span className="gallery-caption">{g.caption}</span>
               </button>

@@ -2,6 +2,7 @@
    a die, and the game's own names for what comes out. No score is shown;
    the numbers belong to the game. */
 import {useRef, useState} from 'react';
+import {play} from '../sound.js';
 import {BEND, STEPS} from '../data/content.js';
 import {COLOURS, OPENING_ROLLS, explainHand, nameHand, randomDie, randomRoll} from '../data/hands.js';
 
@@ -31,15 +32,18 @@ export default function BendTable() {
   const hand = nameHand(dice);
 
   const bend = action => {
+    play(action, picked);
     setDice(list => list.map((die, i) => (i === picked ? change(die, action) : die)));
     setFavour(f => f - 1);
   };
   const castHand = () => {
+    play('cast', hand.tier);
     const lines = BEND.lines[hand.tier];
     setCast({line: lines[round % lines.length]});
     setPicked(-1);
   };
   const again = () => {
+    play('deal');
     setRound(round + 1);
     setDice(deal(round + 1));
     setFavour(FAVOUR);
@@ -72,7 +76,8 @@ export default function BendTable() {
                   aria-pressed={picked === i}
                   aria-label={`${COLOURS[die.colour]} ${die.value}`}
                   disabled={!!cast || favour === 0}
-                  onClick={() => setPicked(picked === i ? -1 : i)}
+                  data-sound="none"
+                  onClick={() => { play(picked === i ? 'drop' : 'pick', i); setPicked(picked === i ? -1 : i); }}
                   style={{'--i': i}}
                 >
                   <span className="glass-die-name" aria-hidden="true">{COLOURS[die.colour]} <b>{die.value}</b></span>
@@ -89,7 +94,7 @@ export default function BendTable() {
 
           <div className="bend-actions">
             {ACTIONS.map(a => (
-              <button key={a.id} type="button" className={`plate plate-${a.id}`} disabled={picked < 0 || favour === 0 || !!cast} onClick={() => bend(a.id)}>
+              <button key={a.id} type="button" className={`plate plate-${a.id}`} data-sound="none" disabled={picked < 0 || favour === 0 || !!cast} onClick={() => bend(a.id)}>
                 <b>{a.label}</b><span>{a.help}</span>
               </button>
             ))}
@@ -105,7 +110,7 @@ export default function BendTable() {
               <span>Favour</span>
               {Array.from({length: FAVOUR}, (_, i) => <i key={i} className={i < favour ? 'is-lit' : ''} />)}
             </div>
-            <button ref={castButton} type="button" className="btn btn-bronze" onClick={cast ? again : castHand}>
+            <button ref={castButton} type="button" className="btn btn-bronze" data-sound="none" onClick={cast ? again : castHand}>
               {cast ? 'Roll again' : 'Cast this hand'}
             </button>
           </div>

@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react';
 import {assetUrl} from '../assetUrl.js';
+import SoundButton from './SoundButton.jsx';
 import WishlistButton from './WishlistButton.jsx';
 
 const LINKS = [
@@ -32,6 +33,7 @@ export default function Header() {
         <a className="header-logo" href="#top" aria-label="Glass & Fortune, back to top">
           <img src={assetUrl('images/logo-240.png')} alt="" width="240" height="108" />
         </a>
+        <SoundButton className="header-sound" />
         <button
           type="button"
           className="nav-toggle"

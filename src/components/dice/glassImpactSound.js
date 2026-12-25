@@ -30,7 +30,7 @@
 /* Partial ratios and decays for the ring. Glass is inharmonic — these are not
    a harmonic series — and the upper partials die first, which is what separates
    glass from a bell or a plastic click. */
-const PARTIALS = [
+export const PARTIALS = [
   {ratio: 1.00, level: 1.00, decay: 0.26},
   {ratio: 1.51, level: 0.42, decay: 0.17},
   {ratio: 2.33, level: 0.18, decay: 0.11},
